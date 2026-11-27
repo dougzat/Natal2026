@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amigo Secreto da Família</title>
+  <title>Amigo Secreto da Família 2026</title>
 
-  <!-- Google Fonts: Playfair Display (títulos elegantes) + Plus Jakarta Sans (leitura limpa no celular) -->
+  <!-- Google Fonts: Playfair Display (títulos elegantes) e Plus Jakarta Sans (leitura confortável no celular) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -19,6 +19,7 @@
           colors: {
             ivory: '#FDFBF7',
             'ivory-warm': '#F6F0E4',
+            charcoal: '#1C2B26',
             pine: {
               DEFAULT: '#164234',
               light: '#215B48',
@@ -40,9 +41,9 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            soft: '0 10px 30px -10px rgba(22, 66, 52, 0.12), 0 4px 12px -4px rgba(201, 154, 73, 0.10)',
-            card: '0 6px 22px -8px rgba(22, 66, 52, 0.10), 0 2px 6px -2px rgba(201, 154, 73, 0.08)',
-            'card-hover': '0 16px 32px -10px rgba(22, 66, 52, 0.18), 0 6px 14px -6px rgba(201, 154, 73, 0.18)',
+            soft: '0 12px 32px -10px rgba(22, 66, 52, 0.14), 0 4px 12px -4px rgba(201, 154, 73, 0.12)',
+            card: '0 6px 20px -8px rgba(22, 66, 52, 0.10), 0 2px 6px -2px rgba(201, 154, 73, 0.08)',
+            'card-hover': '0 16px 32px -10px rgba(22, 66, 52, 0.18), 0 6px 14px -6px rgba(201, 154, 73, 0.20)',
           },
         },
       },
@@ -50,38 +51,37 @@
   </script>
 
   <style>
-    /* Base acolhedora e confortável no celular */
+    /* Estilos globais mobile-first e paleta natalina acolhedora */
     html, body {
       background-color: #FDFBF7;
-      color: #164234;
+      color: #1C2B26;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Fundo natalino sofisticado em verde pinheiro profundo com brilho dourado suave */
+    /* Fundo festivo em verde pinheiro profundo com reflexos dourado e vermelho */
     .festive-bg {
       background-color: #164234;
       background-image:
-        radial-gradient(circle at 15% 18%, rgba(201, 154, 73, 0.20) 0%, transparent 44%),
-        radial-gradient(circle at 86% 82%, rgba(185, 43, 39, 0.22) 0%, transparent 46%),
-        radial-gradient(circle at 50% 45%, rgba(33, 91, 72, 0.42) 0%, rgba(14, 45, 35, 0.94) 100%);
+        radial-gradient(circle at 14% 18%, rgba(201, 154, 73, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 86% 82%, rgba(185, 43, 39, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(33, 91, 72, 0.42) 0%, rgba(14, 45, 35, 0.95) 100%);
     }
 
-    /* Textura sutil de papel creme para o fundo das páginas internas */
+    /* Textura sutil de papel marfim nas páginas internas */
     .ivory-pattern {
       background-color: #FDFBF7;
-      background-image:
-        radial-gradient(rgba(201, 154, 73, 0.09) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(201, 154, 73, 0.10) 1px, transparent 1px);
       background-size: 26px 26px;
     }
 
-    /* Detalhe de laço/fita delicada no topo dos cartões de participante */
-    .gift-card-accent {
-      background: linear-gradient(90deg, rgba(185, 43, 39, 0.85) 0%, rgba(201, 154, 73, 0.95) 50%, rgba(22, 66, 52, 0.85) 100%);
+    /* Detalhe de fita natalina no topo dos cartões */
+    .gift-ribbon {
+      background: linear-gradient(90deg, rgba(185, 43, 39, 0.88) 0%, rgba(201, 154, 73, 0.96) 50%, rgba(22, 66, 52, 0.88) 100%);
     }
 
-    /* Animações suaves */
+    /* Animações suaves de entrada */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -94,7 +94,7 @@
     }
 
     .animate-fade-up {
-      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes popIn {
@@ -109,10 +109,10 @@
     }
 
     .animate-pop {
-      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Canvas de flocos de neve sutis (nunca bloqueia toques ou cliques) */
+    /* Canvas de flocos de neve sutis (nunca bloqueia toques) */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -122,7 +122,7 @@
       z-index: 10;
     }
 
-    /* Barra de rolagem discreta dentro de modais */
+    /* Barra de rolagem discreta dentro do modal */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -138,51 +138,49 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-gold/30 selection:text-pine">
 
-  <!-- Flocos de neve sutis caindo ao fundo -->
+  <!-- Flocos de neve delicados ao fundo -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- Notificações rápidas (Toast) -->
+  <!-- Container de notificações (Toast) -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
   <!-- ===================================================================== -->
-  <!-- PÁGINA 1: INÍCIO (Pop-up central festivo e elegante)                  -->
+  <!-- PÁGINA 1: INÍCIO (Pop-up / Modal de Boas-vindas)                      -->
   <!-- ===================================================================== -->
   <section id="page-1" class="relative z-20 min-h-screen festive-bg flex flex-col items-center justify-center px-4 py-10">
-    <!-- Decoração de guirlanda / estrelas delicadas no topo -->
     <div class="w-full max-w-md mx-auto flex flex-col items-center">
-      <svg class="w-44 h-12 mb-3 text-gold-light opacity-90" viewBox="0 0 220 56" fill="none" aria-hidden="true">
-        <!-- Ramos delicados -->
-        <path d="M22 36 C56 14, 90 12, 110 28 C130 12, 164 14, 198 36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.65" />
+      <!-- Ornamento natalino minimalista em SVG (pinheiros, estrela e laço) -->
+      <svg class="w-48 h-12 mb-3 text-gold-light opacity-95" viewBox="0 0 240 58" fill="none" aria-hidden="true">
+        <path d="M24 38 C60 15, 96 13, 120 29 C144 13, 180 15, 216 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.65" />
         <!-- Pinheiro esquerdo -->
-        <path d="M46 42 L54 24 L62 42 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M50 44 L59 25 L68 44 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
         <!-- Pinheiro direito -->
-        <path d="M158 42 L166 24 L174 42 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M172 44 L181 25 L190 44 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
         <!-- Estrela central -->
-        <path d="M110 8 L113.5 17.5 L123.5 18.2 L115.8 24.4 L118.2 34 L110 28.5 L101.8 34 L104.2 24.4 L96.5 18.2 L106.5 17.5 Z" fill="#DFB970" />
-        <!-- Pontos dourados -->
-        <circle cx="80" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
-        <circle cx="140" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
-        <circle cx="30" cy="34" r="2" fill="#B92B27" />
-        <circle cx="190" cy="34" r="2" fill="#B92B27" />
+        <path d="M120 7 L123.6 17 L134 17.8 L126 24.2 L128.5 34.2 L120 28.4 L111.5 34.2 L114 24.2 L106 17.8 L116.4 17 Z" fill="#DFB970" />
+        <!-- Detalhes festivos -->
+        <circle cx="88" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
+        <circle cx="152" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
+        <circle cx="34" cy="35" r="2.2" fill="#B92B27" />
+        <circle cx="206" cy="35" r="2.2" fill="#B92B27" />
       </svg>
 
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light/90 mb-2">
-        Natal em Família
+        Natal em Família • 2026
       </p>
 
       <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory text-center leading-tight mb-2.5 drop-shadow-sm">
         Amigo Secreto da Família
       </h1>
       <p class="text-gold-pale/85 text-sm sm:text-base text-center mb-7 max-w-xs leading-relaxed">
-        Um cantinho especial para compartilhar e descobrir os presentes de cada um.
+        Compartilhe o que você gostaria de ganhar e descubra os desejos de quem você tirou.
       </p>
 
-      <!-- Pop-up / Modal central elegante -->
+      <!-- Cartão / Pop-up centralizado -->
       <div class="w-full bg-ivory rounded-[28px] shadow-soft border border-gold/45 p-6 sm:p-8 relative overflow-hidden animate-pop">
-        <!-- Fita natalina superior -->
-        <div class="absolute top-0 inset-x-0 h-1.5 gift-card-accent"></div>
+        <div class="absolute top-0 inset-x-0 h-1.5 gift-ribbon"></div>
 
-        <!-- Ícone de presente com aura suave -->
+        <!-- Ícone de caixa de presente -->
         <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-crimson/10 border border-crimson/20 flex items-center justify-center text-crimson shadow-sm">
           <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="8" width="18" height="4" rx="1"></rect>
@@ -197,8 +195,8 @@
           <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-pine leading-snug mb-2">
             Já cadastrou sua lista de desejos?
           </h2>
-          <p class="text-sm text-pine/65 mb-6">
-            Toque na sua resposta para começar.
+          <p class="text-sm text-charcoal/70 mb-6">
+            Escolha uma opção abaixo para continuar.
           </p>
 
           <div class="grid grid-cols-2 gap-3">
@@ -227,16 +225,28 @@
           </div>
         </div>
 
-        <!-- ETAPA 2 DO POP-UP (quando clica em "Sim") -->
+        <!-- ETAPA 2 DO POP-UP (ao clicar em "Sim") -->
         <div id="popup-step-2" class="hidden text-center">
           <h2 class="font-serif text-2xl font-bold text-pine leading-snug mb-2">
-            O que você gostaria de fazer?
+            O que você deseja fazer agora?
           </h2>
-          <p class="text-sm text-pine/65 mb-6">
-            Atualize sua lista ou veja os desejos da família.
+          <p class="text-sm text-charcoal/70 mb-6">
+            Atualize seus presentes ou confira as listas da família.
           </p>
 
           <div class="flex flex-col gap-3">
+            <button
+              id="btn-edit-mine"
+              type="button"
+              class="w-full min-h-[54px] px-5 py-3.5 rounded-2xl bg-white hover:bg-gold-pale/45 active:scale-[0.98] text-pine font-semibold text-base border-2 border-gold/55 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Editar minha lista</span>
+            </button>
+
             <button
               id="btn-go-lists"
               type="button"
@@ -252,21 +262,9 @@
             </button>
 
             <button
-              id="btn-edit-mine"
-              type="button"
-              class="w-full min-h-[54px] px-5 py-3.5 rounded-2xl bg-white hover:bg-gold-pale/45 active:scale-[0.98] text-pine font-semibold text-base border-2 border-gold/50 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
-            >
-              <svg class="w-5 h-5 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-              <span>Editar minha lista</span>
-            </button>
-
-            <button
               id="btn-popup-back"
               type="button"
-              class="mt-1 py-2.5 px-4 rounded-xl text-sm font-medium text-pine/65 hover:text-pine hover:bg-pine/5 transition inline-flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
+              class="mt-1 py-2.5 px-4 rounded-xl text-sm font-medium text-charcoal/65 hover:text-pine hover:bg-pine/5 transition inline-flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -278,19 +276,19 @@
         </div>
       </div>
 
-      <!-- Indicador discreto do modo de salvamento -->
-      <p id="sync-status-home" class="mt-6 text-xs text-gold-pale/75 flex items-center gap-1.5">
+      <!-- Indicador sutil do modo de sincronização -->
+      <p id="sync-status-home" class="mt-6 text-xs text-gold-pale/80 flex items-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-gold-light inline-block"></span>
-        <span>Preparando listas da família...</span>
+        <span>Carregando listas da família...</span>
       </p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- PÁGINA 2: CADASTRO / EDIÇÃO DE LISTA DE PRESENTES                     -->
+  <!-- PÁGINA 2: CADASTRO / EDIÇÃO DA LISTA DE PRESENTES                     -->
   <!-- ===================================================================== -->
   <section id="page-2" class="hidden relative z-20 min-h-screen ivory-pattern pb-14">
-    <!-- Cabeçalho fixo discreto -->
+    <!-- Cabeçalho acolhedor -->
     <header class="bg-pine text-ivory shadow-md sticky top-0 z-30 border-b border-gold/30">
       <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
         <button
@@ -319,35 +317,34 @@
       </div>
     </header>
 
-    <!-- Formulário central -->
+    <!-- Formulário de cadastro / edição -->
     <main class="max-w-xl mx-auto px-4 pt-6 sm:pt-8 animate-fade-up">
       <div class="bg-white rounded-[28px] shadow-soft border border-gold/35 overflow-hidden">
-        <div class="h-1.5 gift-card-accent"></div>
+        <div class="h-1.5 gift-ribbon"></div>
 
         <div class="p-5 sm:p-7">
-          <!-- Título -->
           <div class="text-center mb-6">
             <h1 id="p2-title" class="font-serif text-2xl sm:text-3xl font-bold text-pine mb-1.5">
               Cadastre sua lista de desejos
             </h1>
-            <p class="text-sm text-pine/65">
-              Escolha seu nome, coloque uma foto se quiser e adicione os presentes.
+            <p class="text-sm text-charcoal/70">
+              Selecione seu nome, adicione uma foto se quiser e escreva os presentes desejados.
             </p>
           </div>
 
-          <!-- 1. Seleção do Nome (APENAS nomes, sem contagem nem desejos) -->
+          <!-- 1. Seleção do Participante (APENAS nomes em ordem alfabética) -->
           <div class="mb-6">
             <label for="participant-select" class="block text-sm font-semibold text-pine mb-2">
-              1. Quem é você?
+              1. Selecione seu nome
             </label>
             <div class="relative">
               <select
                 id="participant-select"
-                class="w-full min-h-[54px] pl-4 pr-11 py-3 rounded-2xl bg-ivory border-2 border-gold/45 focus:border-pine focus:outline-none text-pine font-semibold text-base appearance-none transition cursor-pointer"
+                class="w-full min-h-[54px] pl-4 pr-11 py-3 rounded-2xl bg-ivory border-2 border-gold/45 focus:border-pine focus:outline-none text-charcoal font-semibold text-base appearance-none transition cursor-pointer"
               >
-                <option value="">Selecione seu nome...</option>
+                <option value="">Escolha seu nome na lista...</option>
               </select>
-              <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-pine/70">
+              <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-pine/75">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
@@ -355,7 +352,7 @@
             </div>
           </div>
 
-          <!-- 2. Foto de Perfil (opcional, redimensionada para 250x250px JPEG leve) -->
+          <!-- 2. Foto de Perfil Opcional (redimensionada para 240x240px JPEG leve) -->
           <div class="mb-6 p-4 rounded-2xl bg-ivory border border-gold/30 flex items-center gap-4">
             <button
               id="avatar-upload-trigger"
@@ -363,22 +360,22 @@
               class="relative w-20 h-20 rounded-full shrink-0 border-2 border-gold bg-pine text-gold-light flex items-center justify-center overflow-hidden shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer"
               aria-label="Escolher foto de perfil"
             >
-              <img id="p2-photo-preview" src="" alt="Sua foto" class="hidden w-full h-full object-cover" />
+              <img id="p2-photo-preview" src="" alt="Pré-visualização da foto" class="hidden w-full h-full object-cover" />
               <div id="p2-photo-placeholder" class="flex flex-col items-center justify-center text-gold-light">
                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                   <circle cx="12" cy="13" r="4"></circle>
                 </svg>
               </div>
-              <div class="absolute bottom-0 inset-x-0 bg-pine/80 text-[10px] font-semibold text-ivory py-0.5 text-center">
+              <div class="absolute bottom-0 inset-x-0 bg-pine/85 text-[10px] font-semibold text-ivory py-0.5 text-center">
                 Foto
               </div>
             </button>
 
             <div class="flex-1 min-w-0">
               <p class="text-sm font-semibold text-pine">Sua foto (opcional)</p>
-              <p class="text-xs text-pine/65 mt-0.5 leading-relaxed">
-                Escolha uma foto da galeria para deixar seu cartão ainda mais bonito.
+              <p class="text-xs text-charcoal/65 mt-0.5 leading-relaxed">
+                Escolha uma foto da galeria ou câmera para ilustrar seu cartão-presente.
               </p>
               <div class="mt-2 flex flex-wrap gap-3">
                 <button
@@ -391,7 +388,7 @@
                 <button
                   id="btn-remove-photo"
                   type="button"
-                  class="hidden text-xs font-medium text-pine/60 hover:text-crimson underline underline-offset-2 py-1 cursor-pointer"
+                  class="hidden text-xs font-medium text-charcoal/60 hover:text-crimson underline underline-offset-2 py-1 cursor-pointer"
                 >
                   Remover foto
                 </button>
@@ -401,29 +398,28 @@
             <input id="photo-input" type="file" accept="image/*" class="hidden" />
           </div>
 
-          <!-- 3. Campo para digitar e editar os presentes -->
+          <!-- 3. Lista de Desejos -->
           <div class="mb-7">
             <label for="gift-input" class="block text-sm font-semibold text-pine mb-1.5">
-              2. O que você gostaria de ganhar?
+              2. Adicione os presentes que você gostaria de ganhar
             </label>
-            <p class="text-xs text-pine/60 mb-3">
-              Escreva um presente por vez (pode colocar tamanho, cor ou modelo).
+            <p class="text-xs text-charcoal/65 mb-3">
+              Digite um item por vez (vale colocar tamanho, cor ou modelo).
             </p>
 
-            <!-- Barra de entrada com suporte a adicionar e editar -->
             <div class="flex flex-col sm:flex-row gap-2.5">
               <input
                 id="gift-input"
                 type="text"
-                placeholder="Ex: Livro, perfume, camiseta tamanho M..."
-                class="flex-1 min-h-[52px] px-4 py-3 rounded-2xl bg-ivory border-2 border-gold/40 focus:border-pine focus:outline-none text-pine placeholder:text-pine/40 text-base transition"
+                placeholder="Ex: Livro, perfume, camiseta M..."
+                class="flex-1 min-h-[52px] px-4 py-3 rounded-2xl bg-ivory border-2 border-gold/40 focus:border-pine focus:outline-none text-charcoal placeholder:text-charcoal/40 text-base transition"
               />
               <button
                 id="btn-add-gift"
                 type="button"
                 class="min-h-[52px] px-5 py-3 rounded-2xl bg-gold hover:bg-gold-light active:scale-[0.98] text-pine-dark font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
               >
-                <svg id="icon-add-gift" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
@@ -431,25 +427,25 @@
               </button>
             </div>
 
-            <!-- Aviso discreto quando estiver editando um item existente -->
-            <div id="editing-indicator" class="hidden mt-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-gold-pale/60 text-xs text-pine font-medium">
-              <span>Editando item da sua lista...</span>
-              <button id="btn-cancel-edit-item" type="button" class="text-crimson font-semibold underline cursor-pointer">
+            <!-- Indicador de edição de item existente -->
+            <div id="editing-indicator" class="hidden mt-2 flex items-center justify-between px-3.5 py-2 rounded-xl bg-gold-pale/65 text-xs text-pine font-semibold">
+              <span>Editando item selecionado...</span>
+              <button id="btn-cancel-edit-item" type="button" class="text-crimson underline cursor-pointer">
                 Cancelar
               </button>
             </div>
 
-            <!-- Lista dos desejos adicionados -->
+            <!-- Lista de itens adicionados -->
             <div class="mt-4">
               <ul id="gift-list-editor" class="space-y-2.5"></ul>
 
-              <div id="gift-list-empty" class="py-6 px-4 rounded-2xl border-2 border-dashed border-gold/40 bg-ivory/70 text-center text-sm text-pine/55">
-                Nenhum presente adicionado ainda. Digite acima e toque em <strong>Adicionar</strong>.
+              <div id="gift-list-empty" class="py-6 px-4 rounded-2xl border-2 border-dashed border-gold/40 bg-ivory/75 text-center text-sm text-charcoal/60">
+                Nenhum presente adicionado ainda. Escreva acima e toque em <strong>+ Adicionar</strong>.
               </div>
             </div>
           </div>
 
-          <!-- Botão principal: Salvar minha lista -->
+          <!-- Botão principal de salvar -->
           <button
             id="btn-save-list"
             type="button"
@@ -458,17 +454,17 @@
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>Salvar minha lista</span>
+            <span>Salvar lista e ver participantes</span>
           </button>
 
-          <!-- Links discretos no rodapé -->
-          <div class="mt-4 flex items-center justify-center gap-4 text-xs text-pine/65">
+          <!-- Links rápidos de apoio -->
+          <div class="mt-4 flex items-center justify-center gap-4 text-xs text-charcoal/65">
             <button id="btn-p2-footer-home" type="button" class="hover:text-pine underline underline-offset-2 py-2 cursor-pointer">
               Voltar ao início
             </button>
             <span>•</span>
             <button id="btn-p2-footer-lists" type="button" class="hover:text-pine underline underline-offset-2 py-2 cursor-pointer">
-              Ir para as listas
+              Ir direto para as listas
             </button>
           </div>
         </div>
@@ -477,18 +473,18 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- PÁGINA 3: LISTAS DOS PARTICIPANTES (A tela mais charmosa)             -->
+  <!-- PÁGINA 3: LISTAS DOS PARTICIPANTES (Sem barra de busca ou filtro)     -->
   <!-- ===================================================================== -->
   <section id="page-3" class="hidden relative z-20 min-h-screen ivory-pattern pb-16">
-    <!-- Cabeçalho festivo com guirlanda e pinheiros delicados -->
+    <!-- Cabeçalho festivo -->
     <header class="festive-bg text-ivory shadow-lg relative overflow-hidden">
       <div class="max-w-5xl mx-auto px-4 pt-4 pb-9 sm:pt-5 sm:pb-11 relative z-10">
-        <!-- Barra superior de navegação -->
+        <!-- Navegação superior -->
         <div class="flex items-center justify-between gap-2 mb-5">
           <button
             id="btn-p3-home"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-ivory transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-ivory transition cursor-pointer"
           >
             <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -500,19 +496,19 @@
           <button
             id="btn-p3-edit"
             type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold hover:bg-gold-light active:scale-[0.97] text-pine-dark text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light active:scale-[0.97] text-pine-dark text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
             </svg>
-            <span>Minha lista</span>
+            <span>Cadastrar / Editar minha lista</span>
           </button>
         </div>
 
-        <!-- Ilustração natalina delicada + Título -->
+        <!-- Ornamento e Título principal -->
         <div class="text-center max-w-xl mx-auto">
-          <svg class="w-36 h-9 mx-auto mb-2 text-gold-light opacity-90" viewBox="0 0 180 42" fill="none" aria-hidden="true">
+          <svg class="w-40 h-9 mx-auto mb-2 text-gold-light opacity-95" viewBox="0 0 180 42" fill="none" aria-hidden="true">
             <path d="M16 26 Q55 8 90 22 Q125 8 164 26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.7" />
             <path d="M90 5 L92.8 13 L101 13.6 L94.7 18.6 L96.6 26.5 L90 22 L83.4 26.5 L85.3 18.6 L79 13.6 L87.2 13 Z" fill="#DFB970" />
             <circle cx="46" cy="18" r="2.2" fill="#B92B27" />
@@ -522,7 +518,7 @@
           </svg>
 
           <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-2 tracking-tight">
-            Listas da Família
+            Amigo Secreto da Família 2026
           </h1>
           <p class="text-sm sm:text-base text-gold-pale/85 leading-relaxed">
             Toque no cartão de quem você tirou para abrir a lista de desejos.
@@ -530,23 +526,22 @@
         </div>
       </div>
 
-      <!-- Fita dourada/vermelha na base do cabeçalho -->
-      <div class="h-1.5 gift-card-accent"></div>
+      <div class="h-1.5 gift-ribbon"></div>
     </header>
 
-    <!-- Grade responsiva dos 27 participantes (APENAS foto/avatar + nome) -->
+    <!-- Grade responsiva dos 30 participantes (APENAS foto/iniciais + nome) -->
     <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-7 sm:pt-9 animate-fade-up">
       <div
         id="participants-grid"
         class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"
       >
-        <!-- Cartões-presente renderizados via JavaScript -->
+        <!-- Cartões gerados via JavaScript -->
       </div>
     </main>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE VISUALIZAÇÃO DA LISTA DE DESEJOS DE UM PARTICIPANTE          -->
+  <!-- MODAL COM A LISTA DE DESEJOS DO PARTICIPANTE                          -->
   <!-- ===================================================================== -->
   <div
     id="wishlist-modal"
@@ -556,14 +551,13 @@
     aria-labelledby="modal-participant-name"
   >
     <div class="w-full max-w-md bg-ivory rounded-[28px] shadow-soft border-2 border-gold/50 overflow-hidden animate-pop flex flex-col max-h-[88vh]">
-      <!-- Cabeçalho natalino do modal -->
+      <!-- Cabeçalho do Modal -->
       <div class="festive-bg px-6 pt-6 pb-5 text-center relative shrink-0">
-        <!-- Botão X -->
         <button
           id="btn-modal-close-x"
           type="button"
           class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-ivory flex items-center justify-center transition cursor-pointer"
-          aria-label="Fechar"
+          aria-label="Fechar janela"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -571,7 +565,6 @@
           </svg>
         </button>
 
-        <!-- Avatar grande -->
         <div
           id="modal-avatar-wrapper"
           class="w-24 h-24 mx-auto mb-3 rounded-full border-2 border-gold bg-ivory shadow-md overflow-hidden flex items-center justify-center"
@@ -585,11 +578,11 @@
         </p>
       </div>
 
-      <!-- Corpo rolável com os presentes -->
+      <!-- Conteúdo rolável -->
       <div class="p-5 sm:p-6 overflow-y-auto custom-scroll flex-1">
         <ul id="modal-wishes-list" class="space-y-2.5"></ul>
 
-        <!-- Estado vazio amigável com botão opcional "Cadastrar agora" -->
+        <!-- Mensagem amigável quando ainda não há desejos -->
         <div id="modal-empty-state" class="hidden py-6 px-4 text-center rounded-2xl bg-white border border-gold/30 shadow-sm">
           <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pine/10 text-pine flex items-center justify-center">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -597,10 +590,10 @@
             </svg>
           </div>
           <p class="font-serif text-lg font-bold text-pine mb-1">
-            Ainda não cadastrou a lista de desejos
+            Ainda não cadastrou desejos por aqui...
           </p>
-          <p class="text-xs text-pine/65 mb-4">
-            Se esta for a sua lista, você pode preencher os seus presentes agora mesmo.
+          <p class="text-xs text-charcoal/65 mb-4">
+            Se esta for a sua lista, toque abaixo para adicionar seus presentes agora mesmo.
           </p>
           <button
             id="btn-modal-register-now"
@@ -616,7 +609,7 @@
         </div>
       </div>
 
-      <!-- Rodapé do modal -->
+      <!-- Rodapé do Modal -->
       <div class="px-5 py-4 bg-white border-t border-gold/25 flex flex-col gap-1.5 shrink-0">
         <button
           id="btn-modal-close"
@@ -637,33 +630,18 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SCRIPT PRINCIPAL: DADOS, SINCRONIZAÇÃO EM TEMPO REAL E INTERAÇÕES     -->
+  <!-- SCRIPT: DADOS, SINCRONIZAÇÃO EM TEMPO REAL E INTERAÇÕES               -->
   <!-- ===================================================================== -->
   <script>
-    /* =========================================================================
-     * SINCRONIZAÇÃO EM TEMPO REAL PARA GITHUB PAGES (FIREBASE REALTIME DATABASE)
-     * -------------------------------------------------------------------------
-     * Como ativar para que toda a família veja as edições em tempo real:
-     * 1. Acesse https://console.firebase.google.com e crie um projeto gratuito.
-     * 2. No menu lateral, clique em "Criação" > "Realtime Database" > "Criar banco de dados".
-     * 3. Escolha "Iniciar no modo de teste" (permite leitura e escrita para a família).
-     * 4. Copie a URL do banco (ex: "https://seu-projeto-default-rtdb.firebaseio.com")
-     *    e cole dentro das aspas de FIREBASE_DATABASE_URL logo abaixo.
-     * 5. Salve e suba o arquivo index.html no seu GitHub!
-     *
-     * Enquanto FIREBASE_DATABASE_URL estiver vazia (""), o site funciona
-     * normalmente salvando no próprio navegador (localStorage), sem erro algum.
-     * ========================================================================= */
-    const FIREBASE_DATABASE_URL = "https://amigo-secreto-6a891-default-rtdb.firebaseio.com/"; // <-- Cole aqui a URL do seu Firebase Realtime Database
+    const FIREBASE_DATABASE_URL = "https://amigo-secreto-6a891-default-rtdb.firebaseio.com/"; // Cole aqui a URL do seu Firebase Realtime Database (ex: https://seu-projeto-default-rtdb.firebaseio.com)
 
     // =========================================================================
-    // LISTA INICIAL DOS 27 PARTICIPANTES (ORDEM EXATA)
+    // LISTA COMPLETA DOS 30 PARTICIPANTES (EM ORDEM ALFABÉTICA)
     // =========================================================================
     const INITIAL_PARTICIPANTS = [
-      { id: "amanda", order: 1, name: "Amanda", wishes: [], photo: "" },
+      { id: "amanda", name: "Amanda", wishes: [], photo: "" },
       {
         id: "anelise",
-        order: 2,
         name: "Anelise",
         wishes: [
           "roupa tamanho 9m ou +",
@@ -673,17 +651,18 @@
         ],
         photo: ""
       },
-      { id: "douglas", order: 3, name: "Douglas", wishes: [], photo: "" },
-      { id: "fatima", order: 4, name: "Fátima", wishes: [], photo: "" },
-      { id: "julio", order: 5, name: "Júlio", wishes: [], photo: "" },
-      { id: "juliana", order: 6, name: "Juliana", wishes: [], photo: "" },
-      { id: "karol", order: 7, name: "Karol", wishes: [], photo: "" },
-      { id: "leticia", order: 8, name: "Letícia", wishes: [], photo: "" },
-      { id: "liebert", order: 9, name: "Liebert", wishes: [], photo: "" },
-      { id: "maria", order: 10, name: "Maria", wishes: [], photo: "" },
+      { id: "douglas", name: "Douglas", wishes: [], photo: "" },
+      { id: "fatima", name: "Fátima", wishes: [], photo: "" },
+      { id: "juliana", name: "Juliana", wishes: [], photo: "" },
+      { id: "julio", name: "Júlio", wishes: [], photo: "" },
+      { id: "karol", name: "Karol", wishes: [], photo: "" },
+      { id: "krisley", name: "Krisley", wishes: [], photo: "" },
+      { id: "leticia", name: "Letícia", wishes: [], photo: "" },
+      { id: "liebert", name: "Liebert", wishes: [], photo: "" },
+      { id: "marcio", name: "Márcio", wishes: [], photo: "" },
+      { id: "maria", name: "Maria", wishes: [], photo: "" },
       {
         id: "mariela",
-        order: 11,
         name: "Mariela",
         wishes: [
           "garrafa pacco mini 150 ml",
@@ -691,39 +670,39 @@
         ],
         photo: ""
       },
-      { id: "marina", order: 12, name: "Marina", wishes: [], photo: "" },
-      { id: "marinete", order: 13, name: "Marinete", wishes: [], photo: "" },
-      { id: "marita", order: 14, name: "Marita", wishes: [], photo: "" },
-      { id: "paloma", order: 15, name: "Paloma", wishes: [], photo: "" },
-      { id: "pedro", order: 16, name: "Pedro", wishes: [], photo: "" },
-      { id: "pedro-elvis", order: 17, name: "Pedro Elvis", wishes: [], photo: "" },
-      { id: "pedrinho", order: 18, name: "Pedrinho", wishes: [], photo: "" },
+      { id: "marina", name: "Marina", wishes: [], photo: "" },
+      { id: "marinete", name: "Marinete", wishes: [], photo: "" },
+      { id: "marita", name: "Marita", wishes: [], photo: "" },
+      { id: "marlia", name: "Márlia", wishes: [], photo: "" },
+      { id: "paloma", name: "Paloma", wishes: [], photo: "" },
+      { id: "pedrinho", name: "Pedrinho", wishes: [], photo: "" },
+      { id: "pedro", name: "Pedro", wishes: [], photo: "" },
+      { id: "pedro-elvis", name: "Pedro Elvis", wishes: [], photo: "" },
       {
         id: "rafael",
-        order: 19,
         name: "Rafael",
         wishes: ["Sunga P"],
         photo: ""
       },
-      { id: "raquel", order: 20, name: "Raquel", wishes: [], photo: "" },
-      { id: "ramiro", order: 21, name: "Ramiro", wishes: [], photo: "" },
-      { id: "robson", order: 22, name: "Robson", wishes: [], photo: "" },
-      { id: "sabrina", order: 23, name: "Sabrina", wishes: [], photo: "" },
-      { id: "sid", order: 24, name: "Sid", wishes: [], photo: "" },
-      { id: "sil", order: 25, name: "Sil", wishes: [], photo: "" },
+      { id: "ramiro", name: "Ramiro", wishes: [], photo: "" },
+      { id: "raquel", name: "Raquel", wishes: [], photo: "" },
+      { id: "robson", name: "Robson", wishes: [], photo: "" },
+      { id: "sabrina", name: "Sabrina", wishes: [], photo: "" },
+      { id: "sid", name: "Sid", wishes: [], photo: "" },
+      { id: "sil", name: "Sil", wishes: [], photo: "" },
       {
         id: "valentina",
-        order: 26,
         name: "Valentina",
         wishes: ["caneta 3 D ou papel fotográfico instamini para polaroid"],
         photo: ""
       },
-      { id: "vinicius", order: 27, name: "Vinicius", wishes: [], photo: "" }
+      { id: "vinicius", name: "Vinicius", wishes: [], photo: "" }
     ];
 
-    const LOCAL_STORAGE_KEY = "amigo_secreto_familia_dados_v2";
+    const LOCAL_STORAGE_KEY = "amigo_secreto_familia_2026_v1";
+    const POLL_INTERVAL_MS = 4000;
 
-    // Paleta natalina elegante para avatares de iniciais
+    // Cores natalinas para avatares com iniciais
     const AVATAR_STYLES = [
       "bg-pine text-gold-light",
       "bg-crimson text-gold-pale",
@@ -740,13 +719,13 @@
     let editorPhoto = "";
     let editingWishIndex = null;
     let currentModalParticipantId = null;
-    let realtimeSource = null;
+    let pollTimerId = null;
 
     const normalizedDbUrl = FIREBASE_DATABASE_URL.trim().replace(/\/+$/, "");
     const usingCloud = normalizedDbUrl.length > 0;
 
     // =========================================================================
-    // ELEMENTOS DO DOM
+    // REFERÊNCIAS DO DOM
     // =========================================================================
     const page1 = document.getElementById("page-1");
     const page2 = document.getElementById("page-2");
@@ -778,7 +757,7 @@
     const btnModalUpdate = document.getElementById("btn-modal-update");
 
     // =========================================================================
-    // FUNÇÕES AUXILIARES
+    // FUNÇÕES UTILITÁRIAS
     // =========================================================================
     function getInitials(name) {
       const parts = name.trim().split(/\s+/);
@@ -792,6 +771,9 @@
       return div.innerHTML;
     }
 
+    /**
+     * Exibe notificação visual elegante (substitui qualquer uso de alert()).
+     */
     function showToast(message, type = "success") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -823,12 +805,15 @@
       }, 3200);
     }
 
+    /**
+     * Restaura a base com todos os 30 participantes em ordem alfabética.
+     */
     function resetToDefaultParticipants() {
       participantsMap.clear();
-      INITIAL_PARTICIPANTS.forEach((p) => {
+      INITIAL_PARTICIPANTS.forEach((p, idx) => {
         participantsMap.set(p.id, {
           id: p.id,
-          order: p.order,
+          order: idx,
           name: p.name,
           wishes: [...p.wishes],
           photo: p.photo || ""
@@ -836,8 +821,13 @@
       });
     }
 
+    /**
+     * Retorna os 30 participantes ordenados alfabeticamente (pt-BR).
+     */
     function getSortedParticipants() {
-      return Array.from(participantsMap.values()).sort((a, b) => a.order - b.order);
+      return Array.from(participantsMap.values()).sort((a, b) =>
+        a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" })
+      );
     }
 
     function updateSyncStatusUI(text) {
@@ -893,14 +883,14 @@
     }
 
     // =========================================================================
-    // PÁGINA 2: CADASTRO / EDIÇÃO DE LISTA
+    // PÁGINA 2: CADASTRO / EDIÇÃO DE LISTA DE PRESENTES
     // =========================================================================
     function populateParticipantSelect() {
       const currentValue = participantSelect.value;
       const list = getSortedParticipants();
 
-      // IMPORTANTE: Exibe APENAS o nome da pessoa nas opções (sem desejos, sem contagem)
-      participantSelect.innerHTML = '<option value="">Selecione seu nome...</option>';
+      // Mostra APENAS o nome de cada participante nas opções (sem contagem nem desejos)
+      participantSelect.innerHTML = '<option value="">Escolha seu nome na lista...</option>';
       list.forEach((p) => {
         const opt = document.createElement("option");
         opt.value = p.id;
@@ -969,7 +959,7 @@
         const li = document.createElement("li");
         li.className = `flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border transition animate-pop ${
           isBeingEdited
-            ? "bg-gold-pale/50 border-gold"
+            ? "bg-gold-pale/55 border-gold"
             : "bg-ivory border-gold/35"
         }`;
 
@@ -982,16 +972,16 @@
                 <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
               </svg>
             </span>
-            <span class="text-sm sm:text-base font-medium text-pine break-words">${escapeHtml(wish)}</span>
+            <span class="text-sm sm:text-base font-medium text-charcoal break-words">${escapeHtml(wish)}</span>
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
             <button
               type="button"
               data-edit-index="${index}"
-              class="w-9 h-9 rounded-xl text-pine/60 hover:text-pine hover:bg-pine/10 flex items-center justify-center transition cursor-pointer"
-              aria-label="Editar item"
-              title="Editar item"
+              class="w-9 h-9 rounded-xl text-charcoal/65 hover:text-pine hover:bg-pine/10 flex items-center justify-center transition cursor-pointer"
+              aria-label="Editar presente"
+              title="Editar presente"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -1001,9 +991,9 @@
             <button
               type="button"
               data-remove-index="${index}"
-              class="w-9 h-9 rounded-xl text-pine/55 hover:text-crimson hover:bg-crimson/10 flex items-center justify-center transition cursor-pointer"
-              aria-label="Remover item"
-              title="Remover item"
+              class="w-9 h-9 rounded-xl text-charcoal/60 hover:text-crimson hover:bg-crimson/10 flex items-center justify-center transition cursor-pointer"
+              aria-label="Remover presente"
+              title="Remover presente"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6"></polyline>
@@ -1035,13 +1025,13 @@
     }
 
     /**
-     * Redimensiona a foto escolhida da galeria para 250x250px em JPEG leve
-     * com recorte centralizado quadrado para ficar nítida no avatar circular.
+     * Comprime e redimensiona a foto escolhida para 240x240px JPEG (qualidade 0.75)
+     * com corte centralizado quadrado para ficar leve na nuvem e nítida no avatar.
      */
     function handlePhotoSelection(file) {
       if (!file) return;
       if (!file.type.startsWith("image/")) {
-        showToast("Escolha um arquivo de imagem válido.", "error");
+        showToast("Selecione um arquivo de imagem válido.", "error");
         return;
       }
 
@@ -1050,7 +1040,7 @@
         const img = new Image();
         img.onload = () => {
           try {
-            const size = 250;
+            const size = 240;
             const canvas = document.createElement("canvas");
             canvas.width = size;
             canvas.height = size;
@@ -1064,22 +1054,22 @@
             ctx.fillRect(0, 0, size, size);
             ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
-            editorPhoto = canvas.toDataURL("image/jpeg", 0.72);
+            editorPhoto = canvas.toDataURL("image/jpeg", 0.75);
             updatePhotoPreviewUI();
-            showToast("Foto pronta! Toque em Salvar minha lista.", "info");
+            showToast("Foto carregada! Toque em Salvar lista para confirmar.", "info");
           } catch (err) {
-            console.error("Erro ao redimensionar foto:", err);
+            console.error("Erro ao processar imagem:", err);
             showToast("Não foi possível processar esta foto.", "error");
           }
         };
-        img.onerror = () => showToast("Erro ao carregar a imagem.", "error");
+        img.onerror = () => showToast("Erro ao ler a imagem selecionada.", "error");
         img.src = event.target.result;
       };
       reader.readAsDataURL(file);
     }
 
     // =========================================================================
-    // PÁGINA 3: GRADE DOS PARTICIPANTES (APENAS FOTO/AVATAR + NOME)
+    // PÁGINA 3: GRADE DOS PARTICIPANTES (APENAS FOTO/INICIAIS + NOME)
     // =========================================================================
     function renderParticipantsGrid() {
       const list = getSortedParticipants();
@@ -1098,11 +1088,11 @@
           ? `<img src="${p.photo}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />`
           : `<span class="font-serif text-xl sm:text-2xl font-bold tracking-wide">${escapeHtml(getInitials(p.name))}</span>`;
 
-        // IMPORTANTE: Mostra APENAS a foto circular (ou iniciais) e o nome — sem desejos nem contagem
+        // Mostra APENAS a foto circular (ou iniciais) e o nome do participante
         card.innerHTML = `
-          <div class="absolute top-0 inset-x-0 h-1 gift-card-accent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          <div class="absolute top-0 inset-x-0 h-1 gift-ribbon opacity-80 group-hover:opacity-100 transition-opacity"></div>
 
-          <!-- Estrelinha decorativa sutil no canto -->
+          <!-- Estrela natalina discreta -->
           <svg class="w-3.5 h-3.5 text-gold/45 group-hover:text-gold absolute top-3 right-3 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2L14.2 8.8L21 9.5L15.8 14L17.4 20.8L12 17.2L6.6 20.8L8.2 14L3 9.5L9.8 8.8L12 2Z" />
           </svg>
@@ -1131,8 +1121,10 @@
       modalParticipantName.textContent = p.name;
 
       // Avatar grande no modal
-      const idx = Math.max(0, (p.order || 1) - 1);
+      const sorted = getSortedParticipants();
+      const idx = Math.max(0, sorted.findIndex((item) => item.id === participantId));
       const avatarColor = AVATAR_STYLES[idx % AVATAR_STYLES.length];
+
       if (p.photo) {
         modalAvatarWrapper.className =
           "w-24 h-24 mx-auto mb-3 rounded-full border-2 border-gold bg-ivory shadow-md overflow-hidden flex items-center justify-center";
@@ -1143,7 +1135,7 @@
         modalAvatarWrapper.innerHTML = `<span class="font-serif text-3xl font-bold">${escapeHtml(getInitials(p.name))}</span>`;
       }
 
-      // Lista de desejos dentro do modal
+      // Lista de desejos no modal
       const wishes = Array.isArray(p.wishes) ? p.wishes : [];
       modalWishesList.innerHTML = "";
 
@@ -1167,7 +1159,7 @@
                 <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
               </svg>
             </span>
-            <span class="text-sm sm:text-base font-medium text-pine leading-snug break-words flex-1">${escapeHtml(wish)}</span>
+            <span class="text-sm sm:text-base font-medium text-charcoal leading-snug break-words flex-1">${escapeHtml(wish)}</span>
           `;
           modalWishesList.appendChild(li);
         });
@@ -1184,24 +1176,62 @@
     }
 
     // =========================================================================
-    // PERSISTÊNCIA: FIREBASE REALTIME DATABASE (TEMPO REAL) + LOCALSTORAGE
+    // SINCRONIZAÇÃO EM TEMPO REAL (FIREBASE REALTIME DATABASE) + LOCALSTORAGE
     // =========================================================================
-    function applyCloudRecordMap(cloudData) {
+
+    /**
+     * Mescla os dados recebidos (da nuvem ou localStorage) sobre os 30 participantes
+     * padrão, garantindo que novos nomes (como Krisley, Márcio e Márlia) sempre
+     * existam mesmo se já havia dados salvos anteriormente.
+     */
+    function mergeRecordMap(storedData) {
+      const missingEntries = {};
+      let hasMissing = false;
+
       resetToDefaultParticipants();
-      if (cloudData && typeof cloudData === "object") {
-        Object.keys(cloudData).forEach((key) => {
-          const item = cloudData[key];
-          if (item && participantsMap.has(key)) {
-            const base = participantsMap.get(key);
-            participantsMap.set(key, {
-              ...base,
-              wishes: Array.isArray(item.wishes) ? item.wishes : [],
-              photo: typeof item.photo === "string" ? item.photo : ""
+
+      if (storedData && typeof storedData === "object") {
+        INITIAL_PARTICIPANTS.forEach((defaultPerson) => {
+          const saved = storedData[defaultPerson.id];
+          if (saved && typeof saved === "object") {
+            participantsMap.set(defaultPerson.id, {
+              id: defaultPerson.id,
+              name: defaultPerson.name,
+              wishes: Array.isArray(saved.wishes) ? saved.wishes : [],
+              photo: typeof saved.photo === "string" ? saved.photo : ""
             });
+          } else {
+            // Participante novo que ainda não estava no registro salvo
+            missingEntries[defaultPerson.id] = {
+              id: defaultPerson.id,
+              name: defaultPerson.name,
+              wishes: [...defaultPerson.wishes],
+              photo: defaultPerson.photo || "",
+              updatedAt: Date.now()
+            };
+            hasMissing = true;
           }
         });
       }
-      refreshActiveViews();
+
+      return { missingEntries, hasMissing };
+    }
+
+    function saveAllToLocalStorage() {
+      try {
+        const obj = {};
+        participantsMap.forEach((value, key) => {
+          obj[key] = {
+            id: value.id,
+            name: value.name,
+            wishes: value.wishes,
+            photo: value.photo || ""
+          };
+        });
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(obj));
+      } catch (err) {
+        console.warn("Não foi possível salvar no localStorage:", err);
+      }
     }
 
     function loadFromLocalStorage() {
@@ -1210,34 +1240,82 @@
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            applyCloudRecordMap(parsed);
+          const { hasMissing } = mergeRecordMap(parsed);
+          if (hasMissing) {
+            saveAllToLocalStorage();
           }
+        } else {
+          saveAllToLocalStorage();
         }
       } catch (err) {
-        console.warn("Não foi possível ler localStorage:", err);
+        console.warn("Não foi possível ler o localStorage:", err);
       }
       updateSyncStatusUI("Pronto para uso");
       refreshActiveViews();
     }
 
-    function saveAllToLocalStorage() {
+    /**
+     * Busca dados atualizados do Firebase Realtime Database e mescla novos participantes.
+     */
+    async function fetchCloudParticipants(isInitial = false) {
+      if (!usingCloud) return;
+
+      const endpoint = `${normalizedDbUrl}/participantes.json`;
+
       try {
-        const obj = {};
-        participantsMap.forEach((value, key) => {
-          obj[key] = value;
-        });
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(obj));
+        const res = await fetch(endpoint, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (!data) {
+          // Primeira inicialização do banco na nuvem com todos os 30 participantes
+          const seedObj = {};
+          INITIAL_PARTICIPANTS.forEach((p) => {
+            seedObj[p.id] = {
+              id: p.id,
+              name: p.name,
+              wishes: [...p.wishes],
+              photo: p.photo || "",
+              updatedAt: Date.now()
+            };
+          });
+
+          await fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(seedObj)
+          });
+
+          mergeRecordMap(seedObj);
+        } else {
+          const { missingEntries, hasMissing } = mergeRecordMap(data);
+
+          // Se o banco já existia antes da inclusão de Krisley, Márcio e Márlia,
+          // envia automaticamente os novos nomes para a nuvem via PATCH.
+          if (hasMissing) {
+            await fetch(endpoint, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(missingEntries)
+            });
+          }
+        }
+
+        saveAllToLocalStorage();
+        refreshActiveViews();
+
+        if (isInitial) {
+          updateSyncStatusUI("Sincronizado em tempo real com a família");
+        }
       } catch (err) {
-        console.warn("Não foi possível salvar no localStorage:", err);
+        console.error("Erro ao sincronizar com o Firebase:", err);
+        if (isInitial) {
+          loadFromLocalStorage();
+        }
       }
     }
 
-    /**
-     * Inicializa a sincronização em tempo real com Firebase Realtime Database
-     * usando apenas a URL do banco (via REST + EventSource SSE).
-     */
-    async function initRealtimeDatabase() {
+    function initDataSync() {
       resetToDefaultParticipants();
 
       if (!usingCloud) {
@@ -1245,94 +1323,22 @@
         return;
       }
 
-      const endpoint = `${normalizedDbUrl}/participants.json`;
+      // Carrega imediatamente e inicia sincronização periódica a cada 4 segundos
+      fetchCloudParticipants(true);
 
-      try {
-        // 1. Carrega estado inicial da nuvem
-        const res = await fetch(endpoint);
-        if (!res.ok) throw new Error("Falha ao acessar Firebase Realtime Database");
-        const data = await res.json();
-
-        if (!data) {
-          // Primeira vez no banco: envia os 27 participantes com os desejos iniciais
-          const seedObj = {};
-          INITIAL_PARTICIPANTS.forEach((p) => {
-            seedObj[p.id] = {
-              id: p.id,
-              order: p.order,
-              name: p.name,
-              wishes: p.wishes,
-              photo: p.photo || "",
-              updatedAt: Date.now()
-            };
-          });
-          await fetch(endpoint, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(seedObj)
-          });
-          applyCloudRecordMap(seedObj);
-        } else {
-          applyCloudRecordMap(data);
+      if (pollTimerId) clearInterval(pollTimerId);
+      pollTimerId = setInterval(() => {
+        if (!document.hidden) {
+          fetchCloudParticipants(false);
         }
+      }, POLL_INTERVAL_MS);
 
-        // 2. Abre escuta em tempo real (Server-Sent Events do Firebase RTDB)
-        if (typeof EventSource !== "undefined") {
-          realtimeSource = new EventSource(endpoint);
-
-          realtimeSource.addEventListener("put", (event) => {
-            try {
-              const payload = JSON.parse(event.data);
-              if (!payload) return;
-
-              if (payload.path === "/") {
-                applyCloudRecordMap(payload.data);
-              } else {
-                const participantId = payload.path.replace(/^\//, "").split("/")[0];
-                if (participantsMap.has(participantId) && payload.data && typeof payload.data === "object") {
-                  const base = participantsMap.get(participantId);
-                  participantsMap.set(participantId, {
-                    ...base,
-                    wishes: Array.isArray(payload.data.wishes) ? payload.data.wishes : [],
-                    photo: typeof payload.data.photo === "string" ? payload.data.photo : ""
-                  });
-                  refreshActiveViews();
-                }
-              }
-            } catch (parseErr) {
-              console.warn("Aviso ao processar evento em tempo real:", parseErr);
-            }
-          });
-
-          realtimeSource.addEventListener("patch", (event) => {
-            try {
-              const payload = JSON.parse(event.data);
-              if (!payload || !payload.data) return;
-              if (payload.path === "/") {
-                Object.keys(payload.data).forEach((key) => {
-                  if (participantsMap.has(key)) {
-                    const base = participantsMap.get(key);
-                    const incoming = payload.data[key];
-                    participantsMap.set(key, {
-                      ...base,
-                      wishes: Array.isArray(incoming.wishes) ? incoming.wishes : base.wishes,
-                      photo: typeof incoming.photo === "string" ? incoming.photo : base.photo
-                    });
-                  }
-                });
-                refreshActiveViews();
-              }
-            } catch (parseErr) {
-              console.warn("Aviso ao processar atualização parcial:", parseErr);
-            }
-          });
+      // Também atualiza imediatamente ao voltar para a aba no celular/computador
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          fetchCloudParticipants(false);
         }
-
-        updateSyncStatusUI("Sincronizado em tempo real com a família");
-      } catch (err) {
-        console.error("Erro ao conectar ao Firebase, ativando modo local:", err);
-        loadFromLocalStorage();
-      }
+      });
     }
 
     async function saveParticipantData(participantId, wishes, photo) {
@@ -1341,28 +1347,27 @@
 
       const updated = {
         id: existing.id,
-        order: existing.order,
         name: existing.name,
         wishes: [...wishes],
         photo: photo || "",
         updatedAt: Date.now()
       };
 
-      // Atualiza imediatamente em memória
+      // Atualiza imediatamente localmente
       participantsMap.set(participantId, updated);
       saveAllToLocalStorage();
 
       if (usingCloud) {
         try {
-          const res = await fetch(`${normalizedDbUrl}/participants/${participantId}.json`, {
+          const res = await fetch(`${normalizedDbUrl}/participantes/${participantId}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(updated)
           });
-          if (!res.ok) throw new Error("Erro HTTP ao salvar no Firebase");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
         } catch (err) {
-          console.error("Erro ao sincronizar na nuvem:", err);
-          showToast("Salvo no aparelho, mas não foi possível sincronizar online.", "error");
+          console.error("Erro ao salvar no Firebase:", err);
+          showToast("Salvo no aparelho, mas falhou ao enviar para a nuvem.", "error");
         }
       }
     }
@@ -1371,7 +1376,7 @@
     // EVENTOS DE INTERFACE
     // =========================================================================
 
-    // Página 1
+    // Página 1: Pop-up inicial
     document.getElementById("btn-already-yes").addEventListener("click", () => {
       popupStep1.classList.add("hidden");
       popupStep2.classList.remove("hidden");
@@ -1391,7 +1396,7 @@
     document.getElementById("btn-go-lists").addEventListener("click", () => showPage(3));
     document.getElementById("btn-edit-mine").addEventListener("click", () => showPage(2, { mode: "edit" }));
 
-    // Página 2
+    // Página 2: Cadastro e Edição
     document.getElementById("btn-p2-home").addEventListener("click", () => showPage(1));
     document.getElementById("btn-p2-footer-home").addEventListener("click", () => showPage(1));
     document.getElementById("btn-p2-lists").addEventListener("click", () => showPage(3));
@@ -1470,7 +1475,7 @@
         return;
       }
 
-      // Se a pessoa digitou um item e clicou direto em salvar, incluímos automaticamente
+      // Inclui automaticamente caso haja algum texto digitado no campo ao salvar
       const pendingText = giftInput.value.trim();
       if (pendingText) {
         addOrUpdateGiftFromInput();
@@ -1491,11 +1496,11 @@
       }
     });
 
-    // Página 3
+    // Página 3: Listas dos participantes
     document.getElementById("btn-p3-home").addEventListener("click", () => showPage(1));
     document.getElementById("btn-p3-edit").addEventListener("click", () => showPage(2, { mode: "edit" }));
 
-    // Modal da Página 3
+    // Modal de desejos
     document.getElementById("btn-modal-close-x").addEventListener("click", closeParticipantModal);
     document.getElementById("btn-modal-close").addEventListener("click", closeParticipantModal);
     wishlistModal.addEventListener("click", (e) => {
@@ -1520,7 +1525,7 @@
     });
 
     // =========================================================================
-    // EFEITO LEVE DE FLOCOS DE NEVE NO FUNDO
+    // ANIMAÇÃO DE FLOCOS DE NEVE SUTIS NO CANVAS
     // =========================================================================
     function initSnowEffect() {
       const canvas = document.getElementById("snow-canvas");
@@ -1585,7 +1590,7 @@
     // =========================================================================
     window.addEventListener("load", () => {
       initSnowEffect();
-      initRealtimeDatabase();
+      initDataSync();
     });
   </script>
 </body>
