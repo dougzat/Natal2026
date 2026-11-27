@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto da Família</title>
+
+  <!-- Google Fonts: Playfair Display (títulos elegantes) + Plus Jakarta Sans (leitura limpa no celular) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            'ivory-warm': '#F6F0E4',
+            pine: {
+              DEFAULT: '#164234',
+              light: '#215B48',
+              dark: '#0E2D23',
+            },
+            crimson: {
+              DEFAULT: '#B92B27',
+              light: '#D13B36',
+              dark: '#931F1C',
+            },
+            gold: {
+              DEFAULT: '#C99A49',
+              light: '#DFB970',
+              pale: '#F6EBD4',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(22, 66, 52, 0.12), 0 4px 12px -4px rgba(201, 154, 73, 0.10)',
+            card: '0 6px 22px -8px rgba(22, 66, 52, 0.10), 0 2px 6px -2px rgba(201, 154, 73, 0.08)',
+            'card-hover': '0 16px 32px -10px rgba(22, 66, 52, 0.18), 0 6px 14px -6px rgba(201, 154, 73, 0.18)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base acolhedora e confortável no celular */
+    html, body {
+      background-color: #FDFBF7;
+      color: #164234;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fundo natalino sofisticado em verde pinheiro profundo com brilho dourado suave */
+    .festive-bg {
+      background-color: #164234;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(201, 154, 73, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 86% 82%, rgba(185, 43, 39, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 50% 45%, rgba(33, 91, 72, 0.42) 0%, rgba(14, 45, 35, 0.94) 100%);
+    }
+
+    /* Textura sutil de papel creme para o fundo das páginas internas */
+    .ivory-pattern {
+      background-color: #FDFBF7;
+      background-image:
+        radial-gradient(rgba(201, 154, 73, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Detalhe de laço/fita delicada no topo dos cartões de participante */
+    .gift-card-accent {
+      background: linear-gradient(90deg, rgba(185, 43, 39, 0.85) 0%, rgba(201, 154, 73, 0.95) 50%, rgba(22, 66, 52, 0.85) 100%);
+    }
+
+    /* Animações suaves */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Canvas de flocos de neve sutis (nunca bloqueia toques ou cliques) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Barra de rolagem discreta dentro de modais */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F6F0E4;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C99A49;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold/30 selection:text-pine">
+
+  <!-- Flocos de neve sutis caindo ao fundo -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Notificações rápidas (Toast) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA 1: INÍCIO (Pop-up central festivo e elegante)                  -->
+  <!-- ===================================================================== -->
+  <section id="page-1" class="relative z-20 min-h-screen festive-bg flex flex-col items-center justify-center px-4 py-10">
+    <!-- Decoração de guirlanda / estrelas delicadas no topo -->
+    <div class="w-full max-w-md mx-auto flex flex-col items-center">
+      <svg class="w-44 h-12 mb-3 text-gold-light opacity-90" viewBox="0 0 220 56" fill="none" aria-hidden="true">
+        <!-- Ramos delicados -->
+        <path d="M22 36 C56 14, 90 12, 110 28 C130 12, 164 14, 198 36" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.65" />
+        <!-- Pinheiro esquerdo -->
+        <path d="M46 42 L54 24 L62 42 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
+        <!-- Pinheiro direito -->
+        <path d="M158 42 L166 24 L174 42 Z" fill="#215B48" stroke="#DFB970" stroke-width="1.2" stroke-linejoin="round" />
+        <!-- Estrela central -->
+        <path d="M110 8 L113.5 17.5 L123.5 18.2 L115.8 24.4 L118.2 34 L110 28.5 L101.8 34 L104.2 24.4 L96.5 18.2 L106.5 17.5 Z" fill="#DFB970" />
+        <!-- Pontos dourados -->
+        <circle cx="80" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
+        <circle cx="140" cy="22" r="2.2" fill="#F6EBD4" opacity="0.85" />
+        <circle cx="30" cy="34" r="2" fill="#B92B27" />
+        <circle cx="190" cy="34" r="2" fill="#B92B27" />
+      </svg>
+
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-light/90 mb-2">
+        Natal em Família
+      </p>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory text-center leading-tight mb-2.5 drop-shadow-sm">
+        Amigo Secreto da Família
+      </h1>
+      <p class="text-gold-pale/85 text-sm sm:text-base text-center mb-7 max-w-xs leading-relaxed">
+        Um cantinho especial para compartilhar e descobrir os presentes de cada um.
+      </p>
+
+      <!-- Pop-up / Modal central elegante -->
+      <div class="w-full bg-ivory rounded-[28px] shadow-soft border border-gold/45 p-6 sm:p-8 relative overflow-hidden animate-pop">
+        <!-- Fita natalina superior -->
+        <div class="absolute top-0 inset-x-0 h-1.5 gift-card-accent"></div>
+
+        <!-- Ícone de presente com aura suave -->
+        <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-crimson/10 border border-crimson/20 flex items-center justify-center text-crimson shadow-sm">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+            <path d="M12 8v13"></path>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+          </svg>
+        </div>
+
+        <!-- ETAPA 1 DO POP-UP -->
+        <div id="popup-step-1" class="text-center">
+          <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-pine leading-snug mb-2">
+            Já cadastrou sua lista de desejos?
+          </h2>
+          <p class="text-sm text-pine/65 mb-6">
+            Toque na sua resposta para começar.
+          </p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              id="btn-already-yes"
+              type="button"
+              class="min-h-[56px] px-5 py-3.5 rounded-2xl bg-pine hover:bg-pine-light active:scale-[0.97] text-ivory font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Sim</span>
+            </button>
+
+            <button
+              id="btn-already-no"
+              type="button"
+              class="min-h-[56px] px-5 py-3.5 rounded-2xl bg-crimson hover:bg-crimson-light active:scale-[0.97] text-white font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-gold-pale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Não</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ETAPA 2 DO POP-UP (quando clica em "Sim") -->
+        <div id="popup-step-2" class="hidden text-center">
+          <h2 class="font-serif text-2xl font-bold text-pine leading-snug mb-2">
+            O que você gostaria de fazer?
+          </h2>
+          <p class="text-sm text-pine/65 mb-6">
+            Atualize sua lista ou veja os desejos da família.
+          </p>
+
+          <div class="flex flex-col gap-3">
+            <button
+              id="btn-go-lists"
+              type="button"
+              class="w-full min-h-[54px] px-5 py-3.5 rounded-2xl bg-pine hover:bg-pine-light active:scale-[0.98] text-ivory font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-gold-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Ver listas dos participantes</span>
+            </button>
+
+            <button
+              id="btn-edit-mine"
+              type="button"
+              class="w-full min-h-[54px] px-5 py-3.5 rounded-2xl bg-white hover:bg-gold-pale/45 active:scale-[0.98] text-pine font-semibold text-base border-2 border-gold/50 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <svg class="w-5 h-5 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Editar minha lista</span>
+            </button>
+
+            <button
+              id="btn-popup-back"
+              type="button"
+              class="mt-1 py-2.5 px-4 rounded-xl text-sm font-medium text-pine/65 hover:text-pine hover:bg-pine/5 transition inline-flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Voltar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador discreto do modo de salvamento -->
+      <p id="sync-status-home" class="mt-6 text-xs text-gold-pale/75 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-gold-light inline-block"></span>
+        <span>Preparando listas da família...</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA 2: CADASTRO / EDIÇÃO DE LISTA DE PRESENTES                     -->
+  <!-- ===================================================================== -->
+  <section id="page-2" class="hidden relative z-20 min-h-screen ivory-pattern pb-14">
+    <!-- Cabeçalho fixo discreto -->
+    <header class="bg-pine text-ivory shadow-md sticky top-0 z-30 border-b border-gold/30">
+      <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+        <button
+          id="btn-p2-home"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Início</span>
+        </button>
+
+        <span class="font-serif text-base sm:text-lg font-semibold text-gold-light truncate">
+          Minha Lista de Desejos
+        </span>
+
+        <button
+          id="btn-p2-lists"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          <span>Ver listas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Formulário central -->
+    <main class="max-w-xl mx-auto px-4 pt-6 sm:pt-8 animate-fade-up">
+      <div class="bg-white rounded-[28px] shadow-soft border border-gold/35 overflow-hidden">
+        <div class="h-1.5 gift-card-accent"></div>
+
+        <div class="p-5 sm:p-7">
+          <!-- Título -->
+          <div class="text-center mb-6">
+            <h1 id="p2-title" class="font-serif text-2xl sm:text-3xl font-bold text-pine mb-1.5">
+              Cadastre sua lista de desejos
+            </h1>
+            <p class="text-sm text-pine/65">
+              Escolha seu nome, coloque uma foto se quiser e adicione os presentes.
+            </p>
+          </div>
+
+          <!-- 1. Seleção do Nome (APENAS nomes, sem contagem nem desejos) -->
+          <div class="mb-6">
+            <label for="participant-select" class="block text-sm font-semibold text-pine mb-2">
+              1. Quem é você?
+            </label>
+            <div class="relative">
+              <select
+                id="participant-select"
+                class="w-full min-h-[54px] pl-4 pr-11 py-3 rounded-2xl bg-ivory border-2 border-gold/45 focus:border-pine focus:outline-none text-pine font-semibold text-base appearance-none transition cursor-pointer"
+              >
+                <option value="">Selecione seu nome...</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-pine/70">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Foto de Perfil (opcional, redimensionada para 250x250px JPEG leve) -->
+          <div class="mb-6 p-4 rounded-2xl bg-ivory border border-gold/30 flex items-center gap-4">
+            <button
+              id="avatar-upload-trigger"
+              type="button"
+              class="relative w-20 h-20 rounded-full shrink-0 border-2 border-gold bg-pine text-gold-light flex items-center justify-center overflow-hidden shadow-sm hover:opacity-95 active:scale-95 transition cursor-pointer"
+              aria-label="Escolher foto de perfil"
+            >
+              <img id="p2-photo-preview" src="" alt="Sua foto" class="hidden w-full h-full object-cover" />
+              <div id="p2-photo-placeholder" class="flex flex-col items-center justify-center text-gold-light">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-pine/80 text-[10px] font-semibold text-ivory py-0.5 text-center">
+                Foto
+              </div>
+            </button>
+
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-pine">Sua foto (opcional)</p>
+              <p class="text-xs text-pine/65 mt-0.5 leading-relaxed">
+                Escolha uma foto da galeria para deixar seu cartão ainda mais bonito.
+              </p>
+              <div class="mt-2 flex flex-wrap gap-3">
+                <button
+                  id="btn-choose-photo"
+                  type="button"
+                  class="text-xs font-semibold text-crimson hover:text-crimson-dark underline underline-offset-2 py-1 cursor-pointer"
+                >
+                  Escolher foto
+                </button>
+                <button
+                  id="btn-remove-photo"
+                  type="button"
+                  class="hidden text-xs font-medium text-pine/60 hover:text-crimson underline underline-offset-2 py-1 cursor-pointer"
+                >
+                  Remover foto
+                </button>
+              </div>
+            </div>
+
+            <input id="photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- 3. Campo para digitar e editar os presentes -->
+          <div class="mb-7">
+            <label for="gift-input" class="block text-sm font-semibold text-pine mb-1.5">
+              2. O que você gostaria de ganhar?
+            </label>
+            <p class="text-xs text-pine/60 mb-3">
+              Escreva um presente por vez (pode colocar tamanho, cor ou modelo).
+            </p>
+
+            <!-- Barra de entrada com suporte a adicionar e editar -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="gift-input"
+                type="text"
+                placeholder="Ex: Livro, perfume, camiseta tamanho M..."
+                class="flex-1 min-h-[52px] px-4 py-3 rounded-2xl bg-ivory border-2 border-gold/40 focus:border-pine focus:outline-none text-pine placeholder:text-pine/40 text-base transition"
+              />
+              <button
+                id="btn-add-gift"
+                type="button"
+                class="min-h-[52px] px-5 py-3 rounded-2xl bg-gold hover:bg-gold-light active:scale-[0.98] text-pine-dark font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                <svg id="icon-add-gift" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span id="label-add-gift">Adicionar</span>
+              </button>
+            </div>
+
+            <!-- Aviso discreto quando estiver editando um item existente -->
+            <div id="editing-indicator" class="hidden mt-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-gold-pale/60 text-xs text-pine font-medium">
+              <span>Editando item da sua lista...</span>
+              <button id="btn-cancel-edit-item" type="button" class="text-crimson font-semibold underline cursor-pointer">
+                Cancelar
+              </button>
+            </div>
+
+            <!-- Lista dos desejos adicionados -->
+            <div class="mt-4">
+              <ul id="gift-list-editor" class="space-y-2.5"></ul>
+
+              <div id="gift-list-empty" class="py-6 px-4 rounded-2xl border-2 border-dashed border-gold/40 bg-ivory/70 text-center text-sm text-pine/55">
+                Nenhum presente adicionado ainda. Digite acima e toque em <strong>Adicionar</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão principal: Salvar minha lista -->
+          <button
+            id="btn-save-list"
+            type="button"
+            class="w-full min-h-[56px] px-6 py-4 rounded-2xl bg-crimson hover:bg-crimson-light active:scale-[0.98] text-white font-bold text-base sm:text-lg shadow-md transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Salvar minha lista</span>
+          </button>
+
+          <!-- Links discretos no rodapé -->
+          <div class="mt-4 flex items-center justify-center gap-4 text-xs text-pine/65">
+            <button id="btn-p2-footer-home" type="button" class="hover:text-pine underline underline-offset-2 py-2 cursor-pointer">
+              Voltar ao início
+            </button>
+            <span>•</span>
+            <button id="btn-p2-footer-lists" type="button" class="hover:text-pine underline underline-offset-2 py-2 cursor-pointer">
+              Ir para as listas
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA 3: LISTAS DOS PARTICIPANTES (A tela mais charmosa)             -->
+  <!-- ===================================================================== -->
+  <section id="page-3" class="hidden relative z-20 min-h-screen ivory-pattern pb-16">
+    <!-- Cabeçalho festivo com guirlanda e pinheiros delicados -->
+    <header class="festive-bg text-ivory shadow-lg relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 pt-4 pb-9 sm:pt-5 sm:pb-11 relative z-10">
+        <!-- Barra superior de navegação -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <button
+            id="btn-p3-home"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-ivory transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Início</span>
+          </button>
+
+          <button
+            id="btn-p3-edit"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold hover:bg-gold-light active:scale-[0.97] text-pine-dark text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>Minha lista</span>
+          </button>
+        </div>
+
+        <!-- Ilustração natalina delicada + Título -->
+        <div class="text-center max-w-xl mx-auto">
+          <svg class="w-36 h-9 mx-auto mb-2 text-gold-light opacity-90" viewBox="0 0 180 42" fill="none" aria-hidden="true">
+            <path d="M16 26 Q55 8 90 22 Q125 8 164 26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.7" />
+            <path d="M90 5 L92.8 13 L101 13.6 L94.7 18.6 L96.6 26.5 L90 22 L83.4 26.5 L85.3 18.6 L79 13.6 L87.2 13 Z" fill="#DFB970" />
+            <circle cx="46" cy="18" r="2.2" fill="#B92B27" />
+            <circle cx="134" cy="18" r="2.2" fill="#B92B27" />
+            <circle cx="24" cy="24" r="1.8" fill="#F6EBD4" />
+            <circle cx="156" cy="24" r="1.8" fill="#F6EBD4" />
+          </svg>
+
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-2 tracking-tight">
+            Listas da Família
+          </h1>
+          <p class="text-sm sm:text-base text-gold-pale/85 leading-relaxed">
+            Toque no cartão de quem você tirou para abrir a lista de desejos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Fita dourada/vermelha na base do cabeçalho -->
+      <div class="h-1.5 gift-card-accent"></div>
+    </header>
+
+    <!-- Grade responsiva dos 27 participantes (APENAS foto/avatar + nome) -->
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-7 sm:pt-9 animate-fade-up">
+      <div
+        id="participants-grid"
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"
+      >
+        <!-- Cartões-presente renderizados via JavaScript -->
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE VISUALIZAÇÃO DA LISTA DE DESEJOS DE UM PARTICIPANTE          -->
+  <!-- ===================================================================== -->
+  <div
+    id="wishlist-modal"
+    class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-pine-dark/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-participant-name"
+  >
+    <div class="w-full max-w-md bg-ivory rounded-[28px] shadow-soft border-2 border-gold/50 overflow-hidden animate-pop flex flex-col max-h-[88vh]">
+      <!-- Cabeçalho natalino do modal -->
+      <div class="festive-bg px-6 pt-6 pb-5 text-center relative shrink-0">
+        <!-- Botão X -->
+        <button
+          id="btn-modal-close-x"
+          type="button"
+          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-ivory flex items-center justify-center transition cursor-pointer"
+          aria-label="Fechar"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Avatar grande -->
+        <div
+          id="modal-avatar-wrapper"
+          class="w-24 h-24 mx-auto mb-3 rounded-full border-2 border-gold bg-ivory shadow-md overflow-hidden flex items-center justify-center"
+        ></div>
+
+        <h2 id="modal-participant-name" class="font-serif text-2xl sm:text-[26px] font-bold text-ivory">
+          Participante
+        </h2>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-light mt-1">
+          Lista de Desejos
+        </p>
+      </div>
+
+      <!-- Corpo rolável com os presentes -->
+      <div class="p-5 sm:p-6 overflow-y-auto custom-scroll flex-1">
+        <ul id="modal-wishes-list" class="space-y-2.5"></ul>
+
+        <!-- Estado vazio amigável com botão opcional "Cadastrar agora" -->
+        <div id="modal-empty-state" class="hidden py-6 px-4 text-center rounded-2xl bg-white border border-gold/30 shadow-sm">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pine/10 text-pine flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 5 11 9 11 4 18 11 18 11 22 13 22 13 18 20 18 15 11 19 11 12 2"></polygon>
+            </svg>
+          </div>
+          <p class="font-serif text-lg font-bold text-pine mb-1">
+            Ainda não cadastrou a lista de desejos
+          </p>
+          <p class="text-xs text-pine/65 mb-4">
+            Se esta for a sua lista, você pode preencher os seus presentes agora mesmo.
+          </p>
+          <button
+            id="btn-modal-register-now"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-light active:scale-[0.98] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Cadastrar agora</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé do modal -->
+      <div class="px-5 py-4 bg-white border-t border-gold/25 flex flex-col gap-1.5 shrink-0">
+        <button
+          id="btn-modal-close"
+          type="button"
+          class="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-pine hover:bg-pine-light active:scale-[0.98] text-ivory font-semibold text-sm sm:text-base transition cursor-pointer"
+        >
+          Fechar
+        </button>
+        <button
+          id="btn-modal-update"
+          type="button"
+          class="w-full py-2 text-xs font-semibold text-crimson hover:text-crimson-dark underline underline-offset-2 transition cursor-pointer"
+        >
+          Editar esta lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL: DADOS, SINCRONIZAÇÃO EM TEMPO REAL E INTERAÇÕES     -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =========================================================================
+     * SINCRONIZAÇÃO EM TEMPO REAL PARA GITHUB PAGES (FIREBASE REALTIME DATABASE)
+     * -------------------------------------------------------------------------
+     * Como ativar para que toda a família veja as edições em tempo real:
+     * 1. Acesse https://console.firebase.google.com e crie um projeto gratuito.
+     * 2. No menu lateral, clique em "Criação" > "Realtime Database" > "Criar banco de dados".
+     * 3. Escolha "Iniciar no modo de teste" (permite leitura e escrita para a família).
+     * 4. Copie a URL do banco (ex: "https://seu-projeto-default-rtdb.firebaseio.com")
+     *    e cole dentro das aspas de FIREBASE_DATABASE_URL logo abaixo.
+     * 5. Salve e suba o arquivo index.html no seu GitHub!
+     *
+     * Enquanto FIREBASE_DATABASE_URL estiver vazia (""), o site funciona
+     * normalmente salvando no próprio navegador (localStorage), sem erro algum.
+     * ========================================================================= */
+    const FIREBASE_DATABASE_URL = ""; // <-- Cole aqui a URL do seu Firebase Realtime Database
+
+    // =========================================================================
+    // LISTA INICIAL DOS 27 PARTICIPANTES (ORDEM EXATA)
+    // =========================================================================
+    const INITIAL_PARTICIPANTS = [
+      { id: "amanda", order: 1, name: "Amanda", wishes: [], photo: "" },
+      {
+        id: "anelise",
+        order: 2,
+        name: "Anelise",
+        wishes: [
+          "roupa tamanho 9m ou +",
+          "conjuntinho de praia (maiô) 9m ou +",
+          "brinquedos de desenvolvimento",
+          "livrinhos"
+        ],
+        photo: ""
+      },
+      { id: "douglas", order: 3, name: "Douglas", wishes: [], photo: "" },
+      { id: "fatima", order: 4, name: "Fátima", wishes: [], photo: "" },
+      { id: "julio", order: 5, name: "Júlio", wishes: [], photo: "" },
+      { id: "juliana", order: 6, name: "Juliana", wishes: [], photo: "" },
+      { id: "karol", order: 7, name: "Karol", wishes: [], photo: "" },
+      { id: "leticia", order: 8, name: "Letícia", wishes: [], photo: "" },
+      { id: "liebert", order: 9, name: "Liebert", wishes: [], photo: "" },
+      { id: "maria", order: 10, name: "Maria", wishes: [], photo: "" },
+      {
+        id: "mariela",
+        order: 11,
+        name: "Mariela",
+        wishes: [
+          "garrafa pacco mini 150 ml",
+          "Camisola Lasso P"
+        ],
+        photo: ""
+      },
+      { id: "marina", order: 12, name: "Marina", wishes: [], photo: "" },
+      { id: "marinete", order: 13, name: "Marinete", wishes: [], photo: "" },
+      { id: "marita", order: 14, name: "Marita", wishes: [], photo: "" },
+      { id: "paloma", order: 15, name: "Paloma", wishes: [], photo: "" },
+      { id: "pedro", order: 16, name: "Pedro", wishes: [], photo: "" },
+      { id: "pedro-elvis", order: 17, name: "Pedro Elvis", wishes: [], photo: "" },
+      { id: "pedrinho", order: 18, name: "Pedrinho", wishes: [], photo: "" },
+      {
+        id: "rafael",
+        order: 19,
+        name: "Rafael",
+        wishes: ["Sunga P"],
+        photo: ""
+      },
+      { id: "raquel", order: 20, name: "Raquel", wishes: [], photo: "" },
+      { id: "ramiro", order: 21, name: "Ramiro", wishes: [], photo: "" },
+      { id: "robson", order: 22, name: "Robson", wishes: [], photo: "" },
+      { id: "sabrina", order: 23, name: "Sabrina", wishes: [], photo: "" },
+      { id: "sid", order: 24, name: "Sid", wishes: [], photo: "" },
+      { id: "sil", order: 25, name: "Sil", wishes: [], photo: "" },
+      {
+        id: "valentina",
+        order: 26,
+        name: "Valentina",
+        wishes: ["caneta 3 D ou papel fotográfico instamini para polaroid"],
+        photo: ""
+      },
+      { id: "vinicius", order: 27, name: "Vinicius", wishes: [], photo: "" }
+    ];
+
+    const LOCAL_STORAGE_KEY = "amigo_secreto_familia_dados_v2";
+
+    // Paleta natalina elegante para avatares de iniciais
+    const AVATAR_STYLES = [
+      "bg-pine text-gold-light",
+      "bg-crimson text-gold-pale",
+      "bg-[#215B48] text-gold-light",
+      "bg-[#931F1C] text-ivory",
+      "bg-[#A77C32] text-white"
+    ];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO
+    // =========================================================================
+    const participantsMap = new Map();
+    let editorWishes = [];
+    let editorPhoto = "";
+    let editingWishIndex = null;
+    let currentModalParticipantId = null;
+    let realtimeSource = null;
+
+    const normalizedDbUrl = FIREBASE_DATABASE_URL.trim().replace(/\/+$/, "");
+    const usingCloud = normalizedDbUrl.length > 0;
+
+    // =========================================================================
+    // ELEMENTOS DO DOM
+    // =========================================================================
+    const page1 = document.getElementById("page-1");
+    const page2 = document.getElementById("page-2");
+    const page3 = document.getElementById("page-3");
+
+    const popupStep1 = document.getElementById("popup-step-1");
+    const popupStep2 = document.getElementById("popup-step-2");
+    const syncStatusHome = document.getElementById("sync-status-home");
+
+    const p2Title = document.getElementById("p2-title");
+    const participantSelect = document.getElementById("participant-select");
+    const photoInput = document.getElementById("photo-input");
+    const p2PhotoPreview = document.getElementById("p2-photo-preview");
+    const p2PhotoPlaceholder = document.getElementById("p2-photo-placeholder");
+    const btnRemovePhoto = document.getElementById("btn-remove-photo");
+    const giftInput = document.getElementById("gift-input");
+    const labelAddGift = document.getElementById("label-add-gift");
+    const editingIndicator = document.getElementById("editing-indicator");
+    const giftListEditor = document.getElementById("gift-list-editor");
+    const giftListEmpty = document.getElementById("gift-list-empty");
+
+    const participantsGrid = document.getElementById("participants-grid");
+
+    const wishlistModal = document.getElementById("wishlist-modal");
+    const modalAvatarWrapper = document.getElementById("modal-avatar-wrapper");
+    const modalParticipantName = document.getElementById("modal-participant-name");
+    const modalWishesList = document.getElementById("modal-wishes-list");
+    const modalEmptyState = document.getElementById("modal-empty-state");
+    const btnModalUpdate = document.getElementById("btn-modal-update");
+
+    // =========================================================================
+    // FUNÇÕES AUXILIARES
+    // =========================================================================
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const styles =
+        type === "error"
+          ? "bg-crimson text-white border-crimson-light"
+          : type === "info"
+          ? "bg-pine text-ivory border-gold/50"
+          : "bg-pine text-ivory border-gold";
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-soft text-sm font-semibold flex items-center gap-2.5 animate-pop ${styles}`;
+      toast.innerHTML = `
+        <span class="shrink-0">
+          ${
+            type === "error"
+              ? '<svg class="w-5 h-5 text-gold-pale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>'
+              : '<svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+          }
+        </span>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function resetToDefaultParticipants() {
+      participantsMap.clear();
+      INITIAL_PARTICIPANTS.forEach((p) => {
+        participantsMap.set(p.id, {
+          id: p.id,
+          order: p.order,
+          name: p.name,
+          wishes: [...p.wishes],
+          photo: p.photo || ""
+        });
+      });
+    }
+
+    function getSortedParticipants() {
+      return Array.from(participantsMap.values()).sort((a, b) => a.order - b.order);
+    }
+
+    function updateSyncStatusUI(text) {
+      if (!syncStatusHome) return;
+      syncStatusHome.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-gold-light inline-block"></span>
+        <span>${escapeHtml(text)}</span>
+      `;
+    }
+
+    function refreshActiveViews() {
+      if (!page3.classList.contains("hidden")) {
+        renderParticipantsGrid();
+      }
+      if (currentModalParticipantId && !wishlistModal.classList.contains("hidden")) {
+        openParticipantModal(currentModalParticipantId);
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE AS 3 PÁGINAS
+    // =========================================================================
+    function showPage(pageNumber, options = {}) {
+      page1.classList.add("hidden");
+      page2.classList.add("hidden");
+      page3.classList.add("hidden");
+
+      if (pageNumber === 1) {
+        popupStep1.classList.remove("hidden");
+        popupStep2.classList.add("hidden");
+        page1.classList.remove("hidden");
+      } else if (pageNumber === 2) {
+        const mode = options.mode || "create";
+        p2Title.textContent =
+          mode === "edit" ? "Editar minha lista" : "Cadastre sua lista de desejos";
+        populateParticipantSelect();
+        cancelItemEditing();
+
+        if (options.participantId && participantsMap.has(options.participantId)) {
+          participantSelect.value = options.participantId;
+          loadParticipantIntoEditor(options.participantId);
+        } else {
+          participantSelect.value = "";
+          clearEditorFields();
+        }
+        page2.classList.remove("hidden");
+      } else if (pageNumber === 3) {
+        renderParticipantsGrid();
+        page3.classList.remove("hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // PÁGINA 2: CADASTRO / EDIÇÃO DE LISTA
+    // =========================================================================
+    function populateParticipantSelect() {
+      const currentValue = participantSelect.value;
+      const list = getSortedParticipants();
+
+      // IMPORTANTE: Exibe APENAS o nome da pessoa nas opções (sem desejos, sem contagem)
+      participantSelect.innerHTML = '<option value="">Selecione seu nome...</option>';
+      list.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name;
+        participantSelect.appendChild(opt);
+      });
+
+      if (currentValue && participantsMap.has(currentValue)) {
+        participantSelect.value = currentValue;
+      }
+    }
+
+    function clearEditorFields() {
+      editorWishes = [];
+      editorPhoto = "";
+      cancelItemEditing();
+      updatePhotoPreviewUI();
+      renderEditorWishes();
+    }
+
+    function loadParticipantIntoEditor(participantId) {
+      const p = participantsMap.get(participantId);
+      if (!p) {
+        clearEditorFields();
+        return;
+      }
+      editorWishes = Array.isArray(p.wishes) ? [...p.wishes] : [];
+      editorPhoto = p.photo || "";
+      cancelItemEditing();
+      updatePhotoPreviewUI();
+      renderEditorWishes();
+    }
+
+    function updatePhotoPreviewUI() {
+      if (editorPhoto) {
+        p2PhotoPreview.src = editorPhoto;
+        p2PhotoPreview.classList.remove("hidden");
+        p2PhotoPlaceholder.classList.add("hidden");
+        btnRemovePhoto.classList.remove("hidden");
+      } else {
+        p2PhotoPreview.src = "";
+        p2PhotoPreview.classList.add("hidden");
+        p2PhotoPlaceholder.classList.remove("hidden");
+        btnRemovePhoto.classList.add("hidden");
+      }
+    }
+
+    function cancelItemEditing() {
+      editingWishIndex = null;
+      giftInput.value = "";
+      labelAddGift.textContent = "Adicionar";
+      editingIndicator.classList.add("hidden");
+    }
+
+    function renderEditorWishes() {
+      giftListEditor.innerHTML = "";
+
+      if (editorWishes.length === 0) {
+        giftListEmpty.classList.remove("hidden");
+        return;
+      }
+
+      giftListEmpty.classList.add("hidden");
+      editorWishes.forEach((wish, index) => {
+        const isBeingEdited = editingWishIndex === index;
+        const li = document.createElement("li");
+        li.className = `flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border transition animate-pop ${
+          isBeingEdited
+            ? "bg-gold-pale/50 border-gold"
+            : "bg-ivory border-gold/35"
+        }`;
+
+        li.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="w-7 h-7 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                <path d="M12 8v13"></path>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+              </svg>
+            </span>
+            <span class="text-sm sm:text-base font-medium text-pine break-words">${escapeHtml(wish)}</span>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              data-edit-index="${index}"
+              class="w-9 h-9 rounded-xl text-pine/60 hover:text-pine hover:bg-pine/10 flex items-center justify-center transition cursor-pointer"
+              aria-label="Editar item"
+              title="Editar item"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-remove-index="${index}"
+              class="w-9 h-9 rounded-xl text-pine/55 hover:text-crimson hover:bg-crimson/10 flex items-center justify-center transition cursor-pointer"
+              aria-label="Remover item"
+              title="Remover item"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+        giftListEditor.appendChild(li);
+      });
+    }
+
+    function addOrUpdateGiftFromInput() {
+      const value = giftInput.value.trim();
+      if (!value) return;
+
+      if (editingWishIndex !== null && editingWishIndex >= 0 && editingWishIndex < editorWishes.length) {
+        editorWishes[editingWishIndex] = value;
+        cancelItemEditing();
+      } else {
+        editorWishes.push(value);
+        giftInput.value = "";
+      }
+
+      renderEditorWishes();
+      giftInput.focus();
+    }
+
+    /**
+     * Redimensiona a foto escolhida da galeria para 250x250px em JPEG leve
+     * com recorte centralizado quadrado para ficar nítida no avatar circular.
+     */
+    function handlePhotoSelection(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Escolha um arquivo de imagem válido.", "error");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const size = 250;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+
+            ctx.fillStyle = "#FDFBF7";
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+            editorPhoto = canvas.toDataURL("image/jpeg", 0.72);
+            updatePhotoPreviewUI();
+            showToast("Foto pronta! Toque em Salvar minha lista.", "info");
+          } catch (err) {
+            console.error("Erro ao redimensionar foto:", err);
+            showToast("Não foi possível processar esta foto.", "error");
+          }
+        };
+        img.onerror = () => showToast("Erro ao carregar a imagem.", "error");
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // PÁGINA 3: GRADE DOS PARTICIPANTES (APENAS FOTO/AVATAR + NOME)
+    // =========================================================================
+    function renderParticipantsGrid() {
+      const list = getSortedParticipants();
+      participantsGrid.innerHTML = "";
+
+      list.forEach((p, idx) => {
+        const avatarColor = AVATAR_STYLES[idx % AVATAR_STYLES.length];
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.dataset.participantId = p.id;
+        card.className =
+          "group w-full bg-white rounded-3xl pt-5 pb-5 px-4 sm:p-6 border border-gold/35 shadow-card hover:shadow-card-hover hover:-translate-y-1 active:scale-[0.97] transition-all text-center flex flex-col items-center justify-center cursor-pointer relative overflow-hidden";
+
+        const avatarHtml = p.photo
+          ? `<img src="${p.photo}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />`
+          : `<span class="font-serif text-xl sm:text-2xl font-bold tracking-wide">${escapeHtml(getInitials(p.name))}</span>`;
+
+        // IMPORTANTE: Mostra APENAS a foto circular (ou iniciais) e o nome — sem desejos nem contagem
+        card.innerHTML = `
+          <div class="absolute top-0 inset-x-0 h-1 gift-card-accent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+
+          <!-- Estrelinha decorativa sutil no canto -->
+          <svg class="w-3.5 h-3.5 text-gold/45 group-hover:text-gold absolute top-3 right-3 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.2 8.8L21 9.5L15.8 14L17.4 20.8L12 17.2L6.6 20.8L8.2 14L3 9.5L9.8 8.8L12 2Z" />
+          </svg>
+
+          <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-full mb-3.5 flex items-center justify-center overflow-hidden shadow-sm ring-2 ring-gold/55 ring-offset-2 ring-offset-white group-hover:ring-gold group-hover:scale-105 transition-all ${
+            p.photo ? "bg-ivory" : avatarColor
+          }">
+            ${avatarHtml}
+          </div>
+
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-pine leading-snug break-words w-full group-hover:text-crimson transition-colors">
+            ${escapeHtml(p.name)}
+          </h3>
+        `;
+
+        card.addEventListener("click", () => openParticipantModal(p.id));
+        participantsGrid.appendChild(card);
+      });
+    }
+
+    function openParticipantModal(participantId) {
+      const p = participantsMap.get(participantId);
+      if (!p) return;
+
+      currentModalParticipantId = participantId;
+      modalParticipantName.textContent = p.name;
+
+      // Avatar grande no modal
+      const idx = Math.max(0, (p.order || 1) - 1);
+      const avatarColor = AVATAR_STYLES[idx % AVATAR_STYLES.length];
+      if (p.photo) {
+        modalAvatarWrapper.className =
+          "w-24 h-24 mx-auto mb-3 rounded-full border-2 border-gold bg-ivory shadow-md overflow-hidden flex items-center justify-center";
+        modalAvatarWrapper.innerHTML = `<img src="${p.photo}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />`;
+      } else {
+        modalAvatarWrapper.className =
+          `w-24 h-24 mx-auto mb-3 rounded-full border-2 border-gold shadow-md overflow-hidden flex items-center justify-center ${avatarColor}`;
+        modalAvatarWrapper.innerHTML = `<span class="font-serif text-3xl font-bold">${escapeHtml(getInitials(p.name))}</span>`;
+      }
+
+      // Lista de desejos dentro do modal
+      const wishes = Array.isArray(p.wishes) ? p.wishes : [];
+      modalWishesList.innerHTML = "";
+
+      if (wishes.length === 0) {
+        modalEmptyState.classList.remove("hidden");
+        btnModalUpdate.classList.add("hidden");
+      } else {
+        modalEmptyState.classList.add("hidden");
+        btnModalUpdate.classList.remove("hidden");
+
+        wishes.forEach((wish) => {
+          const li = document.createElement("li");
+          li.className =
+            "flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-gold/30 shadow-sm";
+          li.innerHTML = `
+            <span class="w-8 h-8 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+                <path d="M12 8v13"></path>
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+              </svg>
+            </span>
+            <span class="text-sm sm:text-base font-medium text-pine leading-snug break-words flex-1">${escapeHtml(wish)}</span>
+          `;
+          modalWishesList.appendChild(li);
+        });
+      }
+
+      wishlistModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeParticipantModal() {
+      wishlistModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      currentModalParticipantId = null;
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA: FIREBASE REALTIME DATABASE (TEMPO REAL) + LOCALSTORAGE
+    // =========================================================================
+    function applyCloudRecordMap(cloudData) {
+      resetToDefaultParticipants();
+      if (cloudData && typeof cloudData === "object") {
+        Object.keys(cloudData).forEach((key) => {
+          const item = cloudData[key];
+          if (item && participantsMap.has(key)) {
+            const base = participantsMap.get(key);
+            participantsMap.set(key, {
+              ...base,
+              wishes: Array.isArray(item.wishes) ? item.wishes : [],
+              photo: typeof item.photo === "string" ? item.photo : ""
+            });
+          }
+        });
+      }
+      refreshActiveViews();
+    }
+
+    function loadFromLocalStorage() {
+      resetToDefaultParticipants();
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            applyCloudRecordMap(parsed);
+          }
+        }
+      } catch (err) {
+        console.warn("Não foi possível ler localStorage:", err);
+      }
+      updateSyncStatusUI("Pronto para uso");
+      refreshActiveViews();
+    }
+
+    function saveAllToLocalStorage() {
+      try {
+        const obj = {};
+        participantsMap.forEach((value, key) => {
+          obj[key] = value;
+        });
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(obj));
+      } catch (err) {
+        console.warn("Não foi possível salvar no localStorage:", err);
+      }
+    }
+
+    /**
+     * Inicializa a sincronização em tempo real com Firebase Realtime Database
+     * usando apenas a URL do banco (via REST + EventSource SSE).
+     */
+    async function initRealtimeDatabase() {
+      resetToDefaultParticipants();
+
+      if (!usingCloud) {
+        loadFromLocalStorage();
+        return;
+      }
+
+      const endpoint = `${normalizedDbUrl}/participants.json`;
+
+      try {
+        // 1. Carrega estado inicial da nuvem
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error("Falha ao acessar Firebase Realtime Database");
+        const data = await res.json();
+
+        if (!data) {
+          // Primeira vez no banco: envia os 27 participantes com os desejos iniciais
+          const seedObj = {};
+          INITIAL_PARTICIPANTS.forEach((p) => {
+            seedObj[p.id] = {
+              id: p.id,
+              order: p.order,
+              name: p.name,
+              wishes: p.wishes,
+              photo: p.photo || "",
+              updatedAt: Date.now()
+            };
+          });
+          await fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(seedObj)
+          });
+          applyCloudRecordMap(seedObj);
+        } else {
+          applyCloudRecordMap(data);
+        }
+
+        // 2. Abre escuta em tempo real (Server-Sent Events do Firebase RTDB)
+        if (typeof EventSource !== "undefined") {
+          realtimeSource = new EventSource(endpoint);
+
+          realtimeSource.addEventListener("put", (event) => {
+            try {
+              const payload = JSON.parse(event.data);
+              if (!payload) return;
+
+              if (payload.path === "/") {
+                applyCloudRecordMap(payload.data);
+              } else {
+                const participantId = payload.path.replace(/^\//, "").split("/")[0];
+                if (participantsMap.has(participantId) && payload.data && typeof payload.data === "object") {
+                  const base = participantsMap.get(participantId);
+                  participantsMap.set(participantId, {
+                    ...base,
+                    wishes: Array.isArray(payload.data.wishes) ? payload.data.wishes : [],
+                    photo: typeof payload.data.photo === "string" ? payload.data.photo : ""
+                  });
+                  refreshActiveViews();
+                }
+              }
+            } catch (parseErr) {
+              console.warn("Aviso ao processar evento em tempo real:", parseErr);
+            }
+          });
+
+          realtimeSource.addEventListener("patch", (event) => {
+            try {
+              const payload = JSON.parse(event.data);
+              if (!payload || !payload.data) return;
+              if (payload.path === "/") {
+                Object.keys(payload.data).forEach((key) => {
+                  if (participantsMap.has(key)) {
+                    const base = participantsMap.get(key);
+                    const incoming = payload.data[key];
+                    participantsMap.set(key, {
+                      ...base,
+                      wishes: Array.isArray(incoming.wishes) ? incoming.wishes : base.wishes,
+                      photo: typeof incoming.photo === "string" ? incoming.photo : base.photo
+                    });
+                  }
+                });
+                refreshActiveViews();
+              }
+            } catch (parseErr) {
+              console.warn("Aviso ao processar atualização parcial:", parseErr);
+            }
+          });
+        }
+
+        updateSyncStatusUI("Sincronizado em tempo real com a família");
+      } catch (err) {
+        console.error("Erro ao conectar ao Firebase, ativando modo local:", err);
+        loadFromLocalStorage();
+      }
+    }
+
+    async function saveParticipantData(participantId, wishes, photo) {
+      const existing = participantsMap.get(participantId);
+      if (!existing) return;
+
+      const updated = {
+        id: existing.id,
+        order: existing.order,
+        name: existing.name,
+        wishes: [...wishes],
+        photo: photo || "",
+        updatedAt: Date.now()
+      };
+
+      // Atualiza imediatamente em memória
+      participantsMap.set(participantId, updated);
+      saveAllToLocalStorage();
+
+      if (usingCloud) {
+        try {
+          const res = await fetch(`${normalizedDbUrl}/participants/${participantId}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updated)
+          });
+          if (!res.ok) throw new Error("Erro HTTP ao salvar no Firebase");
+        } catch (err) {
+          console.error("Erro ao sincronizar na nuvem:", err);
+          showToast("Salvo no aparelho, mas não foi possível sincronizar online.", "error");
+        }
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS DE INTERFACE
+    // =========================================================================
+
+    // Página 1
+    document.getElementById("btn-already-yes").addEventListener("click", () => {
+      popupStep1.classList.add("hidden");
+      popupStep2.classList.remove("hidden");
+      popupStep2.classList.add("animate-pop");
+    });
+
+    document.getElementById("btn-already-no").addEventListener("click", () => {
+      showPage(2, { mode: "create" });
+    });
+
+    document.getElementById("btn-popup-back").addEventListener("click", () => {
+      popupStep2.classList.add("hidden");
+      popupStep1.classList.remove("hidden");
+      popupStep1.classList.add("animate-pop");
+    });
+
+    document.getElementById("btn-go-lists").addEventListener("click", () => showPage(3));
+    document.getElementById("btn-edit-mine").addEventListener("click", () => showPage(2, { mode: "edit" }));
+
+    // Página 2
+    document.getElementById("btn-p2-home").addEventListener("click", () => showPage(1));
+    document.getElementById("btn-p2-footer-home").addEventListener("click", () => showPage(1));
+    document.getElementById("btn-p2-lists").addEventListener("click", () => showPage(3));
+    document.getElementById("btn-p2-footer-lists").addEventListener("click", () => showPage(3));
+
+    participantSelect.addEventListener("change", (e) => {
+      const id = e.target.value;
+      if (id) {
+        loadParticipantIntoEditor(id);
+      } else {
+        clearEditorFields();
+      }
+    });
+
+    document.getElementById("avatar-upload-trigger").addEventListener("click", () => photoInput.click());
+    document.getElementById("btn-choose-photo").addEventListener("click", () => photoInput.click());
+    btnRemovePhoto.addEventListener("click", () => {
+      editorPhoto = "";
+      photoInput.value = "";
+      updatePhotoPreviewUI();
+    });
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handlePhotoSelection(file);
+    });
+
+    document.getElementById("btn-add-gift").addEventListener("click", addOrUpdateGiftFromInput);
+    giftInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addOrUpdateGiftFromInput();
+      }
+    });
+
+    document.getElementById("btn-cancel-edit-item").addEventListener("click", () => {
+      cancelItemEditing();
+      renderEditorWishes();
+    });
+
+    giftListEditor.addEventListener("click", (e) => {
+      const editBtn = e.target.closest("button[data-edit-index]");
+      if (editBtn) {
+        const idx = Number(editBtn.dataset.editIndex);
+        if (!Number.isNaN(idx) && editorWishes[idx] !== undefined) {
+          editingWishIndex = idx;
+          giftInput.value = editorWishes[idx];
+          labelAddGift.textContent = "Atualizar";
+          editingIndicator.classList.remove("hidden");
+          renderEditorWishes();
+          giftInput.focus();
+        }
+        return;
+      }
+
+      const removeBtn = e.target.closest("button[data-remove-index]");
+      if (removeBtn) {
+        const idx = Number(removeBtn.dataset.removeIndex);
+        if (!Number.isNaN(idx)) {
+          editorWishes.splice(idx, 1);
+          if (editingWishIndex === idx) {
+            cancelItemEditing();
+          } else if (editingWishIndex !== null && editingWishIndex > idx) {
+            editingWishIndex -= 1;
+          }
+          renderEditorWishes();
+        }
+      }
+    });
+
+    document.getElementById("btn-save-list").addEventListener("click", async () => {
+      const selectedId = participantSelect.value;
+      if (!selectedId) {
+        showToast("Selecione seu nome antes de salvar.", "error");
+        participantSelect.focus();
+        return;
+      }
+
+      // Se a pessoa digitou um item e clicou direto em salvar, incluímos automaticamente
+      const pendingText = giftInput.value.trim();
+      if (pendingText) {
+        addOrUpdateGiftFromInput();
+      }
+
+      const saveBtn = document.getElementById("btn-save-list");
+      saveBtn.disabled = true;
+      saveBtn.classList.add("opacity-75");
+
+      try {
+        await saveParticipantData(selectedId, editorWishes, editorPhoto);
+        const person = participantsMap.get(selectedId);
+        showToast(`Lista de ${person ? person.name : "participante"} salva com sucesso!`);
+        showPage(3);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.classList.remove("opacity-75");
+      }
+    });
+
+    // Página 3
+    document.getElementById("btn-p3-home").addEventListener("click", () => showPage(1));
+    document.getElementById("btn-p3-edit").addEventListener("click", () => showPage(2, { mode: "edit" }));
+
+    // Modal da Página 3
+    document.getElementById("btn-modal-close-x").addEventListener("click", closeParticipantModal);
+    document.getElementById("btn-modal-close").addEventListener("click", closeParticipantModal);
+    wishlistModal.addEventListener("click", (e) => {
+      if (e.target === wishlistModal) closeParticipantModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !wishlistModal.classList.contains("hidden")) {
+        closeParticipantModal();
+      }
+    });
+
+    document.getElementById("btn-modal-update").addEventListener("click", () => {
+      const id = currentModalParticipantId;
+      closeParticipantModal();
+      showPage(2, { mode: "edit", participantId: id });
+    });
+
+    document.getElementById("btn-modal-register-now").addEventListener("click", () => {
+      const id = currentModalParticipantId;
+      closeParticipantModal();
+      showPage(2, { mode: "create", participantId: id });
+    });
+
+    // =========================================================================
+    // EFEITO LEVE DE FLOCOS DE NEVE NO FUNDO
+    // =========================================================================
+    function initSnowEffect() {
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      const flakes = [];
+      const flakeCount = window.innerWidth < 640 ? 22 : 38;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 1,
+          speedY: Math.random() * 0.55 + 0.22,
+          drift: Math.random() * 0.4 - 0.2,
+          opacity: Math.random() * 0.35 + 0.14
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const onDarkHome = !page1.classList.contains("hidden");
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = onDarkHome
+            ? `rgba(253, 251, 247, ${f.opacity})`
+            : `rgba(201, 154, 73, ${f.opacity * 0.55})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.y * 0.012) * 0.16;
+
+          if (f.y > height + 5) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener("load", () => {
+      initSnowEffect();
+      initRealtimeDatabase();
+    });
+  </script>
+</body>
+</html>
